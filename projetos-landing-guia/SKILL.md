@@ -23,6 +23,16 @@ no fim, e no que sai (O ganho, No seu dia, dia por horario). Quando conflitar co
 nav, `#explicado`, `#dia`, `#base`), **vale o padrao v2**. Referencia viva: `inematds/espera-sem-voce/guia/`
 (o `template.html` esta desatualizado; parta da referencia). Decisao D31 no `inema-design/DECISOES.md`.
 
+## Tres visoes: Roadmap · Playbook · Kit (Nei, 28/11/2026)
+
+Antes de gerar o guia, conferir as tres visoes do projeto e dizer ao Nei qual falta:
+- **Roadmap:** o que entender/aprender. E a parte de entendimento desta pagina.
+- **Playbook:** da pasta vazia ao sistema funcionando (pastas, arquivos, comandos, prompts, testes, diagramas, agendamento).
+  Fica fora da pagina, porque o guia nao leva comando: `PLAYBOOK.md` no repo (padrao proposto, ainda sem o OK do Nei).
+  Hoje o mais perto disso e o `## O processo, do início ao fim` do README.
+- **Kit:** o repo funcional com a suite.
+O guia aponta as tres (link para o README/PLAYBOOK e para o repo). Regra global no `~/.claude/CLAUDE.md`.
+
 ## Chamada da hero: dor/desejo + nome do metodo (D20, Nei 12/11/2026)
 
 "Nao adianta estar claro e correto se nao chama atencao, nao mexe na dor ou desejo." Regra unica:
