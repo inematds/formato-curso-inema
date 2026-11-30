@@ -38,7 +38,7 @@ case "$ESTILO" in live|grade|opus) ;; *) echo "--estilo deve ser live, grade ou 
 SAIDA="${SAIDA:-banner}"; LANGB="${LANGB:-pt}"; RODAPE="${RODAPE:-INEMA.CLUB · inematds.github.io/$SLUG}"
 case "$LANGB" in pt) IDIOMA="português";; en) IDIOMA="inglês";; es) IDIOMA="espanhol";; *) echo "--lang deve ser pt, en ou es"; exit 2;; esac
 if [ "$ESTILO" = live ] || [ "$ESTILO" = grade ]; then
-  SIDES="${SIDES:-um objeto 3D brilhante que representa o tema, sobre uma mesa ou pedestal num ambiente de estúdio escuro}"
+  SIDES="${SIDES:-um objeto 3D brilhante que representa o tema, sobre uma mesa ou pedestal num estúdio de publicidade com luz limpa e contraluz}"
 else
   SIDES="${SIDES:-à esquerda um ícone 3D dourado representando o tema, à direita um ícone 3D azul-ciano complementar, ligados por um fluxo luminoso}"
 fi
@@ -54,9 +54,9 @@ if [ "$ESTILO" = live ]; then
   PROMPT="$HEAD_TXT
 
 As duas imagens anexadas são a REFERÊNCIA DE ESTILO aprovada (cores, luz, tipografia e acabamento): copie o estilo, NUNCA o conteúdo, as pessoas, os logos ou os textos delas.
-Estilo: thumbnail cinematográfica premium como 'HOJE TEM LIVE' e a capa do INEMA MUSICAVIDEO. Cor e luz como nas referências: fundo preto com luz cinematográfica quente âmbar e laranja (luzes de palco, bokeh, reflexos), cena com cor viva e contraste alto, podendo ter pontos de cor do tema (telas, luzes) — nem monocromática cinza, nem toda dourada. Letras brancas limpas e letras em dourado/âmbar com gradiente suave e brilho leve, como 'MUSICAS' e 'ESCALA' na referência; nada de letras cromadas, neon ou supersaturadas, sem neon azul, sem foto de pessoa.
+Estilo: thumbnail cinematográfica premium como 'HOJE TEM LIVE' e a capa do INEMA MUSICAVIDEO. Cena (regra V18 do kit inema-design, 30/11/2026): linguagem de publicidade de tecnologia de impacto, NÃO retrô: um herói grande e nítido, luz de estúdio limpa e forte com contraluz (rim light) recortando o herói, alto contraste, pretos profundos e brancos limpos, cor viva que varia com o tema (azul, ciano, verde, magenta, laranja, branco); o amarelo/dourado só como acento. Proibido: cena inteira lavada de âmbar/laranja/sépia, luz de abajur ou lâmpada incandescente, mesa de madeira à noite, bokeh quente genérico, imagem escura e apagada, granulado ou tom envelhecido. Letras brancas limpas e letras em dourado/âmbar com gradiente suave e brilho leve, como 'MUSICAS' e 'ESCALA' na referência; nada de letras cromadas, neon ou supersaturadas, sem neon azul, sem foto de pessoa.
 Tipografia: sans-serif geométrica limpa e moderna (tipo Montserrat / Gotham), NUNCA fonte de jogo, condensada, inflada ou cartunesca. Contraste de pesos: palavras em branco alternando extra-bold e fino (thin), como 'HOJE' extra-bold e 'TEM' thin. A palavra de destaque em caixa alta, enorme, em dourado metálico chanfrado com brilho sutil e reflexo de luz, ocupando a maior parte da largura do bloco de texto.
-Layout: bloco de texto alinhado à esquerda ocupando cerca de 55% da largura; à direita, cena fotorrealista com profundidade de campo: $SIDES, iluminação quente âmbar/laranja de palco ou estúdio.
+Layout: bloco de texto alinhado à esquerda ocupando cerca de 55% da largura; à direita, cena fotorrealista de publicidade com profundidade de campo: $SIDES, luz de estúdio limpa com contraluz (regra V18).
 
 Conteúdo:
 $( [ -n "$RESTO" ] && echo "- Acima do destaque, em branco (misturando extra-bold e thin): '$RESTO'." )
@@ -73,14 +73,14 @@ elif [ "$ESTILO" = grade ]; then
 
 As duas imagens anexadas são a REFERÊNCIA DE ESTILO aprovada (cores, luz, tipografia e acabamento): copie o estilo, NUNCA o conteúdo, as pessoas, os logos ou os textos delas.
 Estilo: mesmo layout dos banners clássicos do INEMA (título no topo, subtítulo, fileira de cartões com ícones, faixa inferior), com o acabamento da capa INEMA MUSICAVIDEO e do 'HOJE TEM LIVE'.
-Cor e luz como nas referências: fundo preto com luz cinematográfica quente âmbar e laranja (luzes de palco, bokeh, reflexos), cena com cor viva e contraste alto, podendo ter pontos de cor do tema (telas, luzes) — nem monocromática cinza, nem toda dourada. Letras brancas limpas e letras em dourado/âmbar com gradiente suave e brilho leve, como 'MUSICAS' e 'ESCALA' na referência; nada de letras cromadas, neon ou supersaturadas, sem neon azul, sem foto de pessoa.
+Cena (regra V18 do kit inema-design, 30/11/2026): linguagem de publicidade de tecnologia de impacto, NÃO retrô: um herói grande e nítido, luz de estúdio limpa e forte com contraluz (rim light) recortando o herói, alto contraste, pretos profundos e brancos limpos, cor viva que varia com o tema (azul, ciano, verde, magenta, laranja, branco); o amarelo/dourado só como acento. Proibido: cena inteira lavada de âmbar/laranja/sépia, luz de abajur ou lâmpada incandescente, mesa de madeira à noite, bokeh quente genérico, imagem escura e apagada, granulado ou tom envelhecido. Letras brancas limpas e letras em dourado/âmbar com gradiente suave e brilho leve, como 'MUSICAS' e 'ESCALA' na referência; nada de letras cromadas, neon ou supersaturadas, sem neon azul, sem foto de pessoa.
 Tipografia: sans-serif geométrica limpa e moderna (tipo Montserrat / Gotham), NUNCA fonte de jogo, condensada, inflada ou cartunesca. Título centralizado no topo com contraste de pesos: a palavra de destaque enorme em dourado metálico chanfrado com brilho sutil, as demais palavras do título em branco extra-bold ou thin. Subtítulo em branco extra-bold; linha de apoio em branco thin.
 
 Conteúdo:
 - Título no topo: '$TITLE', com '$DESTAQUE' em dourado e o resto em branco.
 - Subtítulo: '$SUB'.
 $( [ -n "$LINE" ] && echo "- Linha menor: '$LINE'." )
-- Elementos de fundo nas laterais: $SIDES, com luz quente âmbar/laranja e profundidade de campo, sem competir com o texto.
+- Elementos de fundo nas laterais: $SIDES, com luz de estúdio limpa, cor viva do tema e profundidade de campo (regra V18), sem competir com o texto.
 $TILES_TXT
 - Faixa inferior escura com borda fina dourada, como a da referência MUSICAVIDEO, com o texto '$RODAPE' em branco bold.
 $TAIL_TXT"
