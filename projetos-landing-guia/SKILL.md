@@ -43,6 +43,25 @@ O guia aponta as tres (link para o README/PLAYBOOK e para o repo). Regra global 
 - O `lead` diz a dor ou o desejo e por que importa (o que custa hoje), nao o inventario.
 - **Contagem de pecas nunca vai no h1 nem no lead** ("8 tecnicas e 9 solucoes"): isso e o meio da pagina.
 - O `#resumo` comeca pela dor/desejo, nao por "Este kit ensina…"; depois o que e, para quem, o que precisa.
+  **Excecao: kit que INSTALA um produto/sistema (bot, motor, servidor, Docker) segue a regra abaixo.**
+
+### Kit de instalacao: o titulo diz o produto e o que vem pronto (Nei, 02/12/2026)
+
+"Em vez desta mensagem [Fabrica numa caixa: Voce desliga o PC. A fabrica segue no ar. Tudo pelo Codex]… instale o
+INEMACCBOT com outros sistemas completo, ou inemaccbot pronto com sistemas em um Docker, ai explica o que e o Docker."
+"Em uma frase… entraria: criar um docker em uma vps…" (reprovacao em `~/projetos/wifi/revisor-falhas.md`).
+
+- **h1 = acao + nome do produto + o que vem dentro.** Ex.: marcao "inemaccbot / completo, num Docker" + manchete
+  "Instale o bot com 6 sistemas de video. Tudo pronto num Docker. Numa VPS, pelo Codex." Nunca metafora no lugar do
+  nome ("Fabrica numa caixa") nem so o beneficio ("Voce desliga o PC").
+- **"Em uma frase" = o que a pessoa cria/instala, onde e com o que**, em "voce": "Voce cria um Docker numa VPS com o
+  inemaccbot e os 6 sistemas de video ja instalados (lista), e tudo roda pelo Codex da sua assinatura, mesmo com o seu
+  computador desligado." Nao comecar pelo desejo ("Voce quer que…").
+- **Lead** abre com "Este kit instala X junto com Y, dentro de Z", e so depois o beneficio.
+- **Tecnologia que o leigo nao conhece (Docker, VPS, servidor, Tailscale) ganha um "O que e X"** logo depois da frase:
+  2-3 frases simples + uma comparacao do dia a dia (Docker = conteiner de navio).
+- Beneficio e metafora (PC desligado, "fabrica", "so o Codex") descem para as secoes de baixo; podem virar subtitulo.
+- O mesmo titulo vai para o card do portal, o topico do Telegram e o video.
 - Rotulo de engenharia (nome de tecnica) aparece com a frase comum ao lado.
 - O mesmo nucleo vira o titulo do card no portal, do topico no Telegram e do video.
 - Revisor: a lista fixa leva o teste da chamada (runbook `revisor-independente.md`).
@@ -70,7 +89,7 @@ texto numa secao `## O que é` logo depois do banner e do seletor de idioma.
 - **Nada tecnico no guia:** nenhum comando, `<pre>` de terminal, nome de arquivo de config, hook, codigo de saida, tabela de arquivos, pre-requisitos ou testes. Sem divisor `#tecnico` nem `.techzone`. Tudo isso vai para o README, na secao `## Instalação técnica` (pre-requisitos, arquivos, como funciona por dentro, testes) + `## O processo, do início ao fim` (passos com comando e quem faz).
 - **O nome tem que dizer o ganho.** Metafora ou jargao no nome do projeto/kit ("fora do volante", "tres trocas", "saida 2") deixa tudo sem clareza; o nome diz o que a pessoa ganha ("IA sem estrago"). Se o nome nao diz, proponha outro ao Nei antes de publicar.
 - **Ordem da pagina:**
-  1. **hero**: h1 = o ganho em uma frase; lead = a cena de quem usa ("voce pede, sai de perto e volta com…"). CTAs: "O que voce ganha" → `#explicado` e "Como comecar" → `#comecar`.
+  1. **hero**: h1 = o ganho em uma frase (kit de instalacao: acao + nome do produto + o que vem dentro, ver regra acima); lead = a cena de quem usa ("voce pede, sai de perto e volta com…"). CTAs: "O que voce ganha" → `#explicado` e "Como comecar" → `#comecar`.
   2. **`#resumo` "Em uma frase"** (o que o projeto faz, em linguagem simples) + `banner-grade.jpg`.
   3. **`#explicado` "O ganho"**: antes x depois (2 cards) + 3 ganhos concretos.
   4. **`#dia` "Como isso muda o seu dia"**: 2-3 situacoes comuns de leigo (Hoje: … / Com o projeto: …) + um dia contado por horario.
