@@ -20,8 +20,9 @@ O ponto desta skill: o usuario tem um projeto (engine, CLI, ferramenta, repo) e 
 pedido e comecar"), nos rotulos grandes por secao (EM UMA FRASE, PARA QUEM, COMO FUNCIONA, OS N JEITOS, QUESTOES
 IMPORTANTES, ANTES DE INSTALAR, NA PRATICA, VIDEOS, MEDIDO, PERGUNTAS), nas partes com animacao a esquerda + tabela
 no fim, e no que sai (O ganho, No seu dia, dia por horario). Quando conflitar com as secoes abaixo (ordem de 17/11,
-nav, `#explicado`, `#dia`, `#base`), **vale o padrao v2**. Referencia viva: `inematds/espera-sem-voce/guia/`
-(o `template.html` esta desatualizado; parta da referencia). Decisao D31 no `inema-design/DECISOES.md`.
+nav, `#explicado`, `#dia`, `#base`), **vale o padrao v2**. **Modelo vigente = UM so (Nei, 09/12/2026): `inematds/confere-link/guia/`** (PT, `en/`, `es/`), que passa
+inteiro no validador. O `template.html` e o `espera-sem-voce` (banner centralizado e sem hreflang) estao
+desatualizados: nao copie deles. Decisao D31 no `inema-design/DECISOES.md`.
 
 ## Tres visoes: Roadmap · Playbook · Kit (Nei, 28/11/2026)
 
@@ -156,7 +157,7 @@ Todo guia sai em **portugues, ingles e espanhol**, e o README tambem. Nao espere
 ## Fluxo
 
 1. **Reuna o conteudo do projeto.** Antes de escrever, junte: nome + emoji do projeto, uma frase-pitch, o **texto breve "o que e"** (3-5 frases simples — ver regra acima), o ganho (antes x depois), 2-3 situacoes do dia a dia de um leigo, como funciona por analogia, o pedido para colar na IA, a prova, as perguntas comuns e a URL do repo GitHub. Pre-requisitos, comandos reais, arquivos e testes vao para o README ("Instalação técnica"), nao para o guia. Leia o README/docs do projeto se existirem — nao invente recursos; descreva o que existe.
-2. **Copie o template.** Use `assets/template.html` como base — ele ja traz todo o CSS, o nav INEMA, o theme toggle e a estrutura de secoes. **Nao reescreva o CSS.** Edite so o conteudo e os `{{PLACEHOLDERS}}`.
+2. **Copie o modelo vigente** (`~/projetos/confere-link/guia/`: `index.html`, `en/`, `es/`), nao o `assets/template.html` (desatualizado). Ele traz o CSS, o nav INEMA, o seletor de idioma e o esqueleto v2. **Nao reescreva o CSS.** Troque o conteudo, as imagens e os links; a quantidade de passos, partes e perfis segue o projeto.
 3. **Preencha as secoes** (veja "Estrutura" abaixo). Remova secoes que nao se aplicam; nunca remova o nav nem o footer.
 4. **Banners (padrao desde 2026-10-01: DOIS estilos em todo guia).** Gere com `assets/gerar-banner.sh` (ver secao "Banner hero" abaixo): `--estilo live` → `banner.jpg`, que vai no `<figure>` da hero E no topo do README; e `--estilo grade --saida banner-grade` → `banner-grade.jpg`, que vai logo abaixo do paragrafo do `#resumo` ("Em resumo"), no TOPO da pagina, explicando o que e o projeto (Nei, 12/11/2026; antes ficava no inicio de "O que e", que agora esta na zona tecnica). Os 6 cartoes do grade mostram o que a pagina entrega (para leigo), nao so os scripts. Se o usuario pedir mais, acrescente `--estilo opus --saida banner-opus` em outra secao. Se falhar, o `<figure>` usa `assets/hero.png` (a imagem crua da capa — tambem gerada pelo Codex desde 2026-09-21).
 5. **Imagens (opcional).** Se houver imagens de exemplo, gere versoes leves (`ffmpeg -i fonte.png -vf scale=760:-1 -q:v 4 guia/assets/x.jpg`) numa pasta `guia/assets/` ao lado do `guia/index.html` (referencie-as no HTML como `assets/x.jpg`, relativo ao guia). Se nao houver, troque o `<figure>` do hero por nada ou por um bloco de codigo.
@@ -164,7 +165,8 @@ Todo guia sai em **portugues, ingles e espanhol**, e o README tambem. Nao espere
 7. **Traduza** o guia para `guia/en/` e `guia/es/` (veja "Tres idiomas" acima) — obrigatorio.
 8. **Referencie o guia no README** (veja "Referencia no README" abaixo), nos 3 READMEs — obrigatorio.
 8a. **Pronto para revisar (Nei, 20/11/2026): o autor confere antes de gastar o revisor.** 34 de 48 reprovações com persona tinham causa que o autor via sozinho.
-   - Rode `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py <repo>`. Ele barra link que não responde, EN/ES faltando, `#video` só com título, aspa que some com o parágrafo e `{{…}}`. Saiu 1 → corrija antes; não chame o revisor.
+   - Rode `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py <repo>`. Ele barra link que não responde, EN/ES faltando, `#video` só com título, aspa que some com o parágrafo e `{{…}}`, e **desde 09/12/2026 o que sai do padrão v2**: manchete, banner (.f2) e foto (.f1) na hero, banner sem `align-self:center`, ordem resumo → quem → passos → … → importantes → precisa → comecar → perguntas, `banner-grade` em `#passos` e os 3 hreflang. Saiu 1 → corrija antes; não chame o revisor.
+   - **Compare com o modelo pelo print** (Nei, 09/12/2026: "a página funciona e segue o padrão?" são duas perguntas): `chromium --headless --window-size=1366,900 --screenshot=~/tmp-prints/<repo>-1366.png file://…/guia/index.html` e o mesmo em 420 px, lado a lado com o print do `confere-link`. Topo e sequência das seções iguais na forma; só o conteúdo muda.
    - Escreva no seu rascunho (não no pedido do revisor) um trecho da página que prove cada item, ou o item não está pronto:
      1. o teste da chamada: hero + título fazem a persona parar, pela dor ou pelo desejo, e dizem o nome do método;
      2. cada termo explicado no 1º uso;
@@ -177,7 +179,8 @@ Todo guia sai em **portugues, ingles e espanhol**, e o README tambem. Nao espere
      - **vídeo:** um quadro por cena contra a fala.
    - Rolagem horizontal: confira em 360 e 390 px.
 8b. **Revisor independente antes de publicar (21/10/2026; regra em `~/.claude/runbooks/revisor-independente.md`).** Um `Agent` `general-purpose` NOVO (nunca `fork`, nunca quem escreveu) recebe só o modelo do runbook: persona (alguém que nunca viu o projeto e quer usá-lo hoje), a especificação (o que o projeto faz, 1–3 linhas do README), o caminho `guia/index.html` + captura em 390 px, e esta lista fixa: (1) em 10 s dá para dizer o que o projeto faz?; (2) dá para entender o que se ganha e como começar sem saber programar, e não sobrou nenhum comando ou termo técnico na página (os comandos do README rodam do zero)?; (3) recurso descrito que não está no repo; (4) termo sem explicação; (5) link quebrado ou placeholder `{{…}}`. Sem notas do autor no pedido. Defeito → corrige e um revisor novo revisa. Registre: `python3 ~/projetos/wifi/scripts/revisor-nota.py registra --fluxo guia --item <repo> --quem revisor --veredito … --nota …` (e `--quem dono` quando o Nei julgar).
-9. **Publique no GitHub Pages** (veja "Publicar" abaixo).
+9. **Trava antes do push (Nei, 09/12/2026):** só publique com `pronto-para-revisar.py` saindo 0 nas 3 línguas e o revisor aprovado. Saiu 1 = não há push, nem por pressa nem por pedido vindo do bot (v3) ou do Codex: o padrão é um só.
+   **Publique no GitHub Pages** (veja "Publicar" abaixo).
 10. **Verifique** que as 3 URLs (`/guia/`, `/guia/en/`, `/guia/es/`) respondem 200 e que o nav tem o link INEMA.CLUB.
 
 ## Referencia no README (obrigatorio)
