@@ -11,7 +11,17 @@ description: >-
 
 Gera uma **pagina unica** (`guia/index.html` self-contained, sem build) que serve como **landing + guia de uso** de um projeto, e publica no **GitHub Pages**. Visual no padrao INEMA: dark premium com acento ambar, responsivo, com light/dark toggle.
 
-O ponto desta skill: o usuario tem um projeto (engine, CLI, ferramenta, repo) e quer **uma pagina que explica o que e + ensina a usar**, rapida de publicar. Voce nao reinventa o design — parte do template provado e so troca o conteudo.
+## Em 30 segundos (vale para Claude, Codex e bot — Nei, 09/12/2026)
+
+1. **Modelo = `~/projetos/confere-link/guia/`** (PT, `en/`, `es/`). Copie dele. Não existe outro template: o antigo foi para `assets/historico/` e não deve ser usado.
+2. Esqueleto fixo do padrão v2 (`references/padrao-guia-v2.md`): manchete de 3 batidas → hero com banner (.f2) e foto (.f1) → resumo → quem → passos (com banner-grade) → … → importantes → precisa → comecar → perguntas, + `#video` (embed ou a marca D21). Banner com texto: um por idioma.
+3. **Antes de cada push e depois de cada mudança:** `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py <repo>` até "PRONTO". O mesmo script roda sozinho no `pre-push` global do git (`~/projetos/wifi/git-hooks/`) e barra o push de guia fora do padrão, venha de onde vier o agente.
+4. `--sem-estrutura` só vale para os guias de `~/projetos/wifi/scripts/guias-antigos.txt`; em guia novo o script ignora a opção.
+5. Sessão longa: se esta skill mudou depois que a sessão começou, releia este bloco antes de mexer no guia.
+
+O resto desta página é o detalhe de cada regra; quando conflitar com o bloco acima ou com o v2, vale o bloco acima.
+
+O ponto desta skill: o usuario tem um projeto (engine, CLI, ferramenta, repo) e quer **uma pagina que explica o que e + ensina a usar**, rapida de publicar. Voce nao reinventa o design — parte do modelo vigente (`confere-link/guia/`) e so troca o conteudo.
 
 ## PADRAO DE GUIA v2 — vale a partir de 27/11/2026 (Nei: "gostei, agora documente o padrao"; "vale a partir de agora")
 
@@ -21,7 +31,7 @@ pedido e comecar"), nos rotulos grandes por secao (EM UMA FRASE, PARA QUEM, COMO
 IMPORTANTES, ANTES DE INSTALAR, NA PRATICA, VIDEOS, MEDIDO, PERGUNTAS), nas partes com animacao a esquerda + tabela
 no fim, e no que sai (O ganho, No seu dia, dia por horario). Quando conflitar com as secoes abaixo (ordem de 17/11,
 nav, `#explicado`, `#dia`, `#base`), **vale o padrao v2**. **Modelo vigente = UM so (Nei, 09/12/2026): `inematds/confere-link/guia/`** (PT, `en/`, `es/`), que passa
-inteiro no validador. O `template.html` e o `espera-sem-voce` (banner centralizado e sem hreflang) estao
+inteiro no validador. O antigo `template.html` (agora em `assets/historico/`) e o `espera-sem-voce` (banner centralizado e sem hreflang) estao
 desatualizados: nao copie deles. Decisao D31 no `inema-design/DECISOES.md`.
 
 ## Tres visoes: Roadmap · Playbook · Kit (Nei, 28/11/2026)
@@ -70,7 +80,7 @@ INEMACCBOT com outros sistemas completo, ou inemaccbot pronto com sistemas em um
 ## Texto breve "o que e" — SEMPRE (regra global desde 2026-10-05)
 
 Todo guia tem, **logo abaixo da hero**, a secao `#resumo` ("Em resumo") com um **paragrafo curto que
-explica o que e o projeto** — ja esta no `template.html`, preencha `{{RESUMO}}`. E o README tem o mesmo
+explica o que e o projeto** — ja esta no modelo vigente (`#resumo` do `confere-link`), troque o texto. E o README tem o mesmo
 texto numa secao `## O que é` logo depois do banner e do seletor de idioma.
 
 - **3 a 5 frases, ~50-100 palavras, linguagem simples, sem jargao.** Quem nunca ouviu falar do projeto
@@ -127,7 +137,7 @@ Todo guia sai em **portugues, ingles e espanhol**, e o README tambem. Nao espere
 - **Nas copias en/ e es/:** `<html lang="en">`/`"es"`; imagens `assets/x` -> `../assets/x`; seletor com
   `a.on` no idioma (`<a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a>`);
   links pra documentos que so existem em PT ganham "(in Portuguese)" / "(en portugués)".
-- **Seletor + hreflang** ja estao no `template.html` (`.lang` no nav e 3 `<link rel="alternate">`).
+- **Seletor + hreflang** ja estao no modelo vigente `confere-link/guia/` (`.lang` no nav e 3 `<link rel="alternate">`).
 - **Como traduzir:** dois subagentes em paralelo (um EN, um ES), cada um lendo o PT final e escrevendo
   o arquivo, com a lista de "preservar" acima. Para volume grande/recorrente, seguir o fluxo com cache
   de `~/projetos/wifi/RELATORIO-PROJETOS-TRILINGUES.md` (GPT-5.4 nano + glossario).
@@ -157,7 +167,7 @@ Todo guia sai em **portugues, ingles e espanhol**, e o README tambem. Nao espere
 ## Fluxo
 
 1. **Reuna o conteudo do projeto.** Antes de escrever, junte: nome + emoji do projeto, uma frase-pitch, o **texto breve "o que e"** (3-5 frases simples — ver regra acima), o ganho (antes x depois), 2-3 situacoes do dia a dia de um leigo, como funciona por analogia, o pedido para colar na IA, a prova, as perguntas comuns e a URL do repo GitHub. Pre-requisitos, comandos reais, arquivos e testes vao para o README ("Instalação técnica"), nao para o guia. Leia o README/docs do projeto se existirem — nao invente recursos; descreva o que existe.
-2. **Copie o modelo vigente** (`~/projetos/confere-link/guia/`: `index.html`, `en/`, `es/`), nao o `assets/template.html` (desatualizado). Ele traz o CSS, o nav INEMA, o seletor de idioma e o esqueleto v2. **Nao reescreva o CSS.** Troque o conteudo, as imagens e os links; a quantidade de passos, partes e perfis segue o projeto.
+2. **Copie o modelo vigente** (`~/projetos/confere-link/guia/`: `index.html`, `en/`, `es/`), nunca o antigo `assets/historico/template-v1-antigo.html`. Ele traz o CSS, o nav INEMA, o seletor de idioma e o esqueleto v2. **Nao reescreva o CSS.** Troque o conteudo, as imagens e os links; a quantidade de passos, partes e perfis segue o projeto.
 3. **Preencha as secoes** (veja "Estrutura" abaixo). Remova secoes que nao se aplicam; nunca remova o nav nem o footer.
 4. **Banners (padrao desde 2026-10-01: DOIS estilos em todo guia).** Gere com `assets/gerar-banner.sh` (ver secao "Banner hero" abaixo): `--estilo live` → `banner.jpg`, que vai no `<figure>` da hero E no topo do README; e `--estilo grade --saida banner-grade` → `banner-grade.jpg`, que vai logo abaixo do paragrafo do `#resumo` ("Em resumo"), no TOPO da pagina, explicando o que e o projeto (Nei, 12/11/2026; antes ficava no inicio de "O que e", que agora esta na zona tecnica). Os 6 cartoes do grade mostram o que a pagina entrega (para leigo), nao so os scripts. Se o usuario pedir mais, acrescente `--estilo opus --saida banner-opus` em outra secao. Se falhar, o `<figure>` usa `assets/hero.png` (a imagem crua da capa — tambem gerada pelo Codex desde 2026-09-21).
 5. **Imagens (opcional).** Se houver imagens de exemplo, gere versoes leves (`ffmpeg -i fonte.png -vf scale=760:-1 -q:v 4 guia/assets/x.jpg`) numa pasta `guia/assets/` ao lado do `guia/index.html` (referencie-as no HTML como `assets/x.jpg`, relativo ao guia). Se nao houver, troque o `<figure>` do hero por nada ou por um bloco de codigo.
@@ -225,7 +235,7 @@ Estes elementos sao a identidade do padrao — mantenha sempre:
   Movimento numerado com ms, Regras: um loop rAF pausado fora da tela, nunca capturar rolagem,
   `prefers-reduced-motion` com estado final parado, modo demonstracao com cursor fantasma). (2026-10-07)
 
-## Estrutura (secoes do template)
+## Estrutura (histórico do template antigo — o esqueleto vigente é o do bloco "Em 30 segundos")
 
 **Desde 17/11/2026 a ordem e o conteudo seguem a regra "Guia = orientacao e convencimento" acima; a tabela abaixo e do template antigo: "Pre-requisitos", "Guia de uso" (comandos) e "Roadmap" vao para o README, nao para a pagina.**
 

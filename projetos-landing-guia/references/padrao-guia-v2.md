@@ -4,7 +4,7 @@ Vale para todo guia novo e para todo guia que for mexido a partir de 27/11/2026.
 mais antiga do SKILL.md (ordem de 17/11, "O ganho", "No seu dia", nav antiga), **vale este arquivo**.
 
 **Modelo vigente (desde 09/12/2026):** `inematds/confere-link` → `guia/index.html` (PT), `guia/en/`, `guia/es/`.
-Não copie do `assets/template.html` nem do `espera-sem-voce` (o primeiro está desatualizado; o segundo tem o banner
+Não copie do antigo `assets/historico/template-v1-antigo.html` nem do `espera-sem-voce` (o primeiro está desatualizado; o segundo tem o banner
 centralizado e não tem hreflang, e espalhou esses dois defeitos para os guias de 07/12). O esqueleto abaixo é
 conferido por `~/projetos/wifi/scripts/pronto-para-revisar.py` (função `estrutura`).
 
