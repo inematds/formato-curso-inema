@@ -19,7 +19,11 @@ Gera uma **pagina unica** (`guia/index.html` self-contained, sem build) que serv
 4. `--sem-estrutura` só vale para os guias de `~/projetos/wifi/scripts/guias-antigos.txt`; em guia novo o script ignora a opção.
 5. Sessão longa: se esta skill mudou depois que a sessão começou, releia este bloco antes de mexer no guia.
 
-O resto desta página é o detalhe de cada regra; quando conflitar com o bloco acima ou com o v2, vale o bloco acima.
+6. **Itens que não saem** (lista em `references/padrao-guia-v2.md`, cada um conferido pela trava): topo INEMA.CLUB - PRO, tema salvo, card "Onde baixar?" com o repo, partes com animação própria + tabela, e banners que são ARTE (`assets/gerar-banner.sh`, Codex `image_gen`), nunca caixas desenhadas por script.
+7. **Antes de dizer "pronto", olhe:** prints de 1366 e 420 px do guia ao lado dos do modelo. Imagem que não aparece não se explica com "lazy load" sem abrir o arquivo.
+8. Leia esta skill e o `padrao-guia-v2.md` **inteiros**, não por trechos (`sed`/`rg`): em 10/12 duas sessões leram em pedaços e pularam regras.
+
+O resto desta página é o detalhe de cada regra; quando conflitar com o bloco acima ou com o v2, vale o bloco acima. Regras que o v2 substituiu estão em `assets/historico/SKILL-regras-substituidas.md` (não use). O que a trava confere e o que só o revisor vê: `references/inventario-conferencias.md`.
 
 O ponto desta skill: o usuario tem um projeto (engine, CLI, ferramenta, repo) e quer **uma pagina que explica o que e + ensina a usar**, rapida de publicar. Voce nao reinventa o design — parte do modelo vigente (`confere-link/guia/`) e so troca o conteudo.
 
@@ -29,8 +33,8 @@ O ponto desta skill: o usuario tem um projeto (engine, CLI, ferramenta, repo) e 
 (nome forte + titulo de 3 batidas + resumo; banner ao lado do titulo, foto ao lado dos botoes; botao = "Copiar o
 pedido e comecar"), nos rotulos grandes por secao (EM UMA FRASE, PARA QUEM, COMO FUNCIONA, OS N JEITOS, QUESTOES
 IMPORTANTES, ANTES DE INSTALAR, NA PRATICA, VIDEOS, MEDIDO, PERGUNTAS), nas partes com animacao a esquerda + tabela
-no fim, e no que sai (O ganho, No seu dia, dia por horario). Quando conflitar com as secoes abaixo (ordem de 17/11,
-nav, `#explicado`, `#dia`, `#base`), **vale o padrao v2**. **Modelo vigente = UM so (Nei, 09/12/2026): `inematds/confere-link/guia/`** (PT, `en/`, `es/`), que passa
+no fim, e no que sai (O ganho, No seu dia, dia por horario). Quando conflitar com regra mais antiga (ordem de 17/11, itens de
+secao da nav, `#explicado`, `#dia`), **vale o padrao v2**. A marca do topo (INEMA.CLUB - PRO) e o tema nao mudaram. **Modelo vigente = UM so (Nei, 09/12/2026): `inematds/confere-link/guia/`** (PT, `en/`, `es/`), que passa
 inteiro no validador. O antigo `template.html` (agora em `assets/historico/`) e o `espera-sem-voce` (banner centralizado e sem hreflang) estao
 desatualizados: nao copie deles. Decisao D31 no `inema-design/DECISOES.md`.
 
@@ -99,27 +103,16 @@ texto numa secao `## O que é` logo depois do banner e do seletor de idioma.
 
 - **Nada tecnico no guia:** nenhum comando, `<pre>` de terminal, nome de arquivo de config, hook, codigo de saida, tabela de arquivos, pre-requisitos ou testes. Sem divisor `#tecnico` nem `.techzone`. Tudo isso vai para o README, na secao `## Instalação técnica` (pre-requisitos, arquivos, como funciona por dentro, testes) + `## O processo, do início ao fim` (passos com comando e quem faz).
 - **O nome tem que dizer o ganho.** Metafora ou jargao no nome do projeto/kit ("fora do volante", "tres trocas", "saida 2") deixa tudo sem clareza; o nome diz o que a pessoa ganha ("IA sem estrago"). Se o nome nao diz, proponha outro ao Nei antes de publicar.
-- **Ordem da pagina:**
-  1. **hero**: h1 = o ganho em uma frase (kit de instalacao: acao + nome do produto + o que vem dentro, ver regra acima); lead = a cena de quem usa ("voce pede, sai de perto e volta com…"). CTAs: "O que voce ganha" → `#explicado` e "Como comecar" → `#comecar`.
-  2. **`#resumo` "Em uma frase"** (o que o projeto faz, em linguagem simples) + `banner-grade.jpg`.
-  3. **`#explicado` "O ganho"**: antes x depois (2 cards) + 3 ganhos concretos.
-  4. **`#dia` "Como isso muda o seu dia"**: 2-3 situacoes comuns de leigo (Hoje: … / Com o projeto: …) + um dia contado por horario.
-  5. **`#video`** (marca ou embed — regra D21 abaixo).
-  6. **`#como` "Como funciona, sem jargao"**: cada peca explicada por analogia do dia a dia (porta trancada, inspetor no fim da linha) + o que o projeto NAO promete.
-  7. **`#comecar` "Como comecar"**: a pessoa nao instala nada a mao. 3 passos (abrir o Claude Code ou o Codex no projeto → colar o pedido → dizer sim ao que fizer sentido) + **um pedido pronto para colar, com botao "Copiar"**, que manda a IA ler o repo, analisar o projeto da pessoa, dizer em linguagem simples o que vale a pena e **nao mudar nada antes do sim**. Depois, um card "E tecnico?" com botao para `README#instalação-técnica`.
-  8. **`#prova`** (teste real contado sem codigo) e **`#faq`** (preciso programar? serve para X? custa? e se eu ja tenho…?) fechando com a pergunta do CTA (D20).
 - **`#quem` "Para quem / O que cada um ganha" com imagem em cada perfil (Nei, 24/11/2026: "deveria ter uma imagem junta para ilustrar cada um e se identificar, isso tinha que ser padrao do guia").** Todo card de perfil leva, acima do titulo, uma ilustracao propria da pessoa na cena dela (dono no balcao, contador no escritorio, dev no codigo, curioso em casa): Codex `image_gen`, 3:2, sem nenhum texto (serve aos 3 idiomas), no estilo de publicidade de impacto da regra V18 do kit (heroi nitido, luz de estudio com contraluz, cor viva do tema, amarelo so como acento; nunca banho ambar/sepia), em `guia/assets/quem-<perfil>.jpg` (~760 px, `ffmpeg -q:v 4`), `<img class="quem-img" loading="lazy">` com `.quem-img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}`. Nas copias en/es, `../assets/`.
 - **Fonte oficial com logo e link (Nei, 24/11/2026).** Quando o projeto roda sobre codigo publicado por orgao ou empresa com conta publica (ex.: github.com/ReceitaFederal), mostrar o logo da conta (o avatar dela no GitHub) com link para ela na hero e na `#base`, sempre com a frase "o logo indica de onde vem o codigo; este kit nao e oficial". Nunca como selo de aprovacao.
 - **Usar sem instalar e onde baixar (Nei, 24/11/2026: "nao vi onde baixa o programa ou como poderia rodar online").** No `#comecar`, dois cards: "Quer so usar, sem instalar nada?" (versao online oficial, se existir, com a data em que foi conferida e o que vai para o site) e "Onde baixar o programa?" (instalador pronto, se houver; senao dizer que nao ha e dar o **link do repositorio** do projeto). Mesmo bloco no README. **Sempre o repo, nunca ZIP (Nei, 29/11/2026, claudeapps-armadilha: "pq nao tem repo em vez do zip, sempre repo"):** o card aponta `https://github.com/inematds/<repo>` com o endereco visivel; nada de link `archive/...zip`.
-- **A base aparece em cima, nao so no fim (Nei, 17/11/2026: "nao vi em nenhum lugar que isso foi baseado em documentos da Anthropic e recomendacao dos engenheiros dela").** Quando o projeto se apoia em fonte de peso (documentacao oficial, artigo de engenharia, palestra do time que fez a ferramenta), dizer isso no chip da hero e no `#resumo`, e ter uma secao `#base` "De onde vem" logo depois do `#explicado`, com cards por fonte (o que ela diz, com numero, + link) e um card ligando cada peca do projeto a pagina oficial que a sustenta. Numero so com fonte publicada; o que so apareceu em palestra, dizer que foi so na palestra. Mesmo bloco no README (`## Baseado em …`).
-- **Nav:** O ganho · No seu dia · Como funciona · Como comecar · Base (fonte) · A prova (+ idiomas, tema, GitHub).
+- **A base aparece em cima, nao so no fim (Nei, 17/11/2026: "nao vi em nenhum lugar que isso foi baseado em documentos da Anthropic e recomendacao dos engenheiros dela").** Quando o projeto se apoia em fonte de peso (documentacao oficial, artigo de engenharia, palestra do time que fez a ferramenta), dizer isso no chip da hero e no `#resumo`, e ter uma secao `#base` "De onde vem" entre `#quem` e `#passos`, com cards por fonte (o que ela diz, com numero, + link) e um card ligando cada peca do projeto a pagina oficial que a sustenta. Numero so com fonte publicada; o que so apareceu em palestra, dizer que foi so na palestra. Mesmo bloco no README (`## Baseado em …`).
 - **Visual em toda secao** (cards com emoji, antes/depois, linha do tempo, numeros grandes); texto curto por card, frases curtas.
 - **Vídeo explicativo SEMPRE (Nei, 13/11/2026, D21)**: todo guia tem a seção `#video` com o explicavideo do projeto (explicavideos v2 + avatar do Nei pelo estúdio HeyGen; nunca a skill video-explicativo sem avatar) em embed 16:9 do YouTube, nos 3 idiomas (chip "Vídeo"/"Video", título "Entenda em N minutos"). Enquanto o vídeo não sai, deixar a marca `<!-- VIDEO: entra o explicavideo do projeto quando publicado -->` no lugar, e a fase 2 do vídeo (vigia `continua`) troca a marca pelo embed nos 3 idiomas + linha "🎬 Vídeo:" no README. **Um não tranca o outro (Nei, 13/11/2026):** o guia é publicado assim que o projeto está pronto, com a marca; quando o vídeo termina e é publicado, ele SEMPRE entra no guia depois (3 idiomas + README), pela fase 2 do vídeo. Guia antigo sem vídeo: está na lista de pendências do wifi (`pendencias.md`) para o Nei escolher quais ganham vídeo.
 - **Topo = duas imagens alinhadas NA HERO (Nei, 25/11/2026: "a primeira parte parece a imagem perdida, já que tem uma manchete e um texto abaixo… ter duas imagens alinhadas"):** grid 2×2 na hero: chip + h1 | `banner.jpg` (o banner com o nome, ao lado da manchete); lead + botões | foto do projeto SEM texto (o `hero.png` cru da capa). **Banner em cima, foto embaixo (Nei, 25/11/2026: "o padrão tem inverter as imagens, por exemplo o painel do empresário em cima e a imagem da mulher embaixo, fica melhor").** No HTML a foto é `.f1` e o banner `.f2`; CSS: `grid-template-areas:"top f2" "bot f1"`, no celular uma coluna (top, f2, bot, f1). O `#resumo` fica só com o texto e o `banner-grade` vai para o topo de `#como`. Referência: inematds/contabilidade2027.
 - **Banner SEMPRE no topo da hero, nunca centralizado na vertical (Nei, 02/12/2026: "o banner ficou no meio, tem sempre ficar no topo e espaço para o resumo, senão fica muito poluído").** CSS: `.hero .f2,.hero .f1{align-self:start}`; nunca `align-self:center` no `.f2` (com h1 longo ele cai para o meio). Celular: `grid-template-areas:"top" "f2" "bot" "f1"` (banner logo abaixo do título). O `lead` da hero é o resumo curto: 2–3 frases (o que instala/faz + onde + o ganho); data de montagem, travas e medição vão nos `fatos` ou nas seções, nunca no lead. Conferir com print 1440 px e 420 px antes do push.
-- **Dois banners no topo** (substituído pela regra acima na posição): `banner.jpg` (live) na hero e `banner-grade.jpg` abaixo do `#resumo`; os 6 cartoes do grade sao as secoes de orientacao (o problema, o que muda no seu dia, como funciona, como comecar…), nunca scripts.
+- Guia antigo: so muda quando o Nei pedir ou quando for mexido por outro motivo (ai segue o padrao v2 inteiro).
 - **README** abre com o mesmo texto simples + o pedido para colar na IA, e so depois um `---` e a parte tecnica.
-- Referencia: `inematds/ia-sem-estrago` (guia/index.html + README, 17/11/2026). Guia antigo: so muda quando o Nei pedir ou quando for mexido por outro motivo.
 
 ## Tres idiomas — SEMPRE (padrao desde 2026-09-25)
 
@@ -138,9 +131,9 @@ Todo guia sai em **portugues, ingles e espanhol**, e o README tambem. Nao espere
   `a.on` no idioma (`<a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a>`);
   links pra documentos que so existem em PT ganham "(in Portuguese)" / "(en portugués)".
 - **Seletor + hreflang** ja estao no modelo vigente `confere-link/guia/` (`.lang` no nav e 3 `<link rel="alternate">`).
-- **Como traduzir:** dois subagentes em paralelo (um EN, um ES), cada um lendo o PT final e escrevendo
-  o arquivo, com a lista de "preservar" acima. Para volume grande/recorrente, seguir o fluxo com cache
-  de `~/projetos/wifi/RELATORIO-PROJETOS-TRILINGUES.md` (GPT-5.4 nano + glossario).
+- **Como traduzir:** pelo tradutor central `echo "<pedido>" | ~/projetos/wifi/scripts/inema-traduz`, nunca
+  traduzindo "de cabeca" nem por API. Dentro de um Codex isolado (`exec -s workspace-write`) ligue a rede
+  (`-c sandbox_workspace_write.network_access=true`); o tradutor se vira com a pasta da conta (10/12/2026).
 - **Verificar os tres:** mesma contagem de tags (`<div`, `<section`, `<li`) que o PT, nenhuma palavra
   PT sobrando (`grep -E "ção|não| você"`), imagens carregando em `en/` e `es/`, seletor navegando
   entre os tres, sem rolagem horizontal em 360px.
@@ -169,14 +162,14 @@ Todo guia sai em **portugues, ingles e espanhol**, e o README tambem. Nao espere
 1. **Reuna o conteudo do projeto.** Antes de escrever, junte: nome + emoji do projeto, uma frase-pitch, o **texto breve "o que e"** (3-5 frases simples — ver regra acima), o ganho (antes x depois), 2-3 situacoes do dia a dia de um leigo, como funciona por analogia, o pedido para colar na IA, a prova, as perguntas comuns e a URL do repo GitHub. Pre-requisitos, comandos reais, arquivos e testes vao para o README ("Instalação técnica"), nao para o guia. Leia o README/docs do projeto se existirem — nao invente recursos; descreva o que existe.
 2. **Copie o modelo vigente** (`~/projetos/confere-link/guia/`: `index.html`, `en/`, `es/`), nunca o antigo `assets/historico/template-v1-antigo.html`. Ele traz o CSS, o nav INEMA, o seletor de idioma e o esqueleto v2. **Nao reescreva o CSS.** Troque o conteudo, as imagens e os links; a quantidade de passos, partes e perfis segue o projeto.
 3. **Preencha as secoes** (veja "Estrutura" abaixo). Remova secoes que nao se aplicam; nunca remova o nav nem o footer.
-4. **Banners (padrao desde 2026-10-01: DOIS estilos em todo guia).** Gere com `assets/gerar-banner.sh` (ver secao "Banner hero" abaixo): `--estilo live` → `banner.jpg`, que vai no `<figure>` da hero E no topo do README; e `--estilo grade --saida banner-grade` → `banner-grade.jpg`, que vai logo abaixo do paragrafo do `#resumo` ("Em resumo"), no TOPO da pagina, explicando o que e o projeto (Nei, 12/11/2026; antes ficava no inicio de "O que e", que agora esta na zona tecnica). Os 6 cartoes do grade mostram o que a pagina entrega (para leigo), nao so os scripts. Se o usuario pedir mais, acrescente `--estilo opus --saida banner-opus` em outra secao. Se falhar, o `<figure>` usa `assets/hero.png` (a imagem crua da capa — tambem gerada pelo Codex desde 2026-09-21).
+4. **Banners (padrao desde 2026-10-01: DOIS estilos em todo guia).** Gere com `assets/gerar-banner.sh` (ver secao "Banner hero" abaixo): `--estilo live` → `banner.jpg`, que vai no `<figure>` da hero E no topo do README; e `--estilo grade --saida banner-grade` → `banner-grade.jpg`, que abre a secao Como funciona (`#passos`), como no modelo. **Os dois sao arte do Codex pelo script; nunca desenhe banner com PIL/ffmpeg** (Cabe no orcamento, 10/12: tres caixas "1 2 3"); se o Codex falhar, pare e avise o Nei. Os 6 cartoes do grade mostram o que a pagina entrega (para leigo), nao so os scripts. Se o usuario pedir mais, acrescente `--estilo opus --saida banner-opus` em outra secao. Se falhar, o `<figure>` usa `assets/hero.png` (a imagem crua da capa — tambem gerada pelo Codex desde 2026-09-21).
 5. **Imagens (opcional).** Se houver imagens de exemplo, gere versoes leves (`ffmpeg -i fonte.png -vf scale=760:-1 -q:v 4 guia/assets/x.jpg`) numa pasta `guia/assets/` ao lado do `guia/index.html` (referencie-as no HTML como `assets/x.jpg`, relativo ao guia). Se nao houver, troque o `<figure>` do hero por nada ou por um bloco de codigo.
 6. **Salve** o guia em **`guia/index.html`** no repo do PROPRIO projeto (e `guia/assets/` ao lado) — ver "Regra de repositorio" acima. Nunca num repo separado so pro guia.
 7. **Traduza** o guia para `guia/en/` e `guia/es/` (veja "Tres idiomas" acima) — obrigatorio.
 8. **Referencie o guia no README** (veja "Referencia no README" abaixo), nos 3 READMEs — obrigatorio.
 8a. **Pronto para revisar (Nei, 20/11/2026): o autor confere antes de gastar o revisor.** 34 de 48 reprovações com persona tinham causa que o autor via sozinho.
-   - Rode `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py <repo>`. Ele barra link que não responde, EN/ES faltando, `#video` só com título, aspa que some com o parágrafo e `{{…}}`, e **desde 09/12/2026 o que sai do padrão v2**: manchete, banner (.f2) e foto (.f1) na hero, banner sem `align-self:center`, ordem resumo → quem → passos → … → importantes → precisa → comecar → perguntas, `banner-grade` em `#passos` e os 3 hreflang. Saiu 1 → corrija antes; não chame o revisor.
-   - **Compare com o modelo pelo print** (Nei, 09/12/2026: "a página funciona e segue o padrão?" são duas perguntas): `chromium --headless --window-size=1366,900 --screenshot=~/tmp-prints/<repo>-1366.png file://…/guia/index.html` e o mesmo em 420 px, lado a lado com o print do `confere-link`. Topo e sequência das seções iguais na forma; só o conteúdo muda.
+   - Rode `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py <repo>`. O que ele barra e o que fica só para o revisor está em `references/inventario-conferencias.md`. Saiu 1 → corrija antes; não chame o revisor. PRONTO não quer dizer bonito: o print ainda é obrigatório.
+   - **Compare com o modelo pelo print** (Nei, 09/12/2026: "a página funciona e segue o padrão?" são duas perguntas; 10/12: o banner falso passou porque ninguém olhou): `chromium --headless --window-size=1366,5200 --screenshot=~/tmp-prints/<repo>-1366.png file://…/guia/index.html` e o mesmo em 420 px, lado a lado com o print do `confere-link`. Topo e sequência das seções iguais na forma; só o conteúdo muda.
    - Escreva no seu rascunho (não no pedido do revisor) um trecho da página que prove cada item, ou o item não está pronto:
      1. o teste da chamada: hero + título fazem a persona parar, pela dor ou pelo desejo, e dizem o nome do método;
      2. cada termo explicado no 1º uso;
@@ -188,7 +181,7 @@ Todo guia sai em **portugues, ingles e espanhol**, e o README tambem. Nao espere
      - **kit:** rode a suíte e diga no README os casos que ela cobre;
      - **vídeo:** um quadro por cena contra a fala.
    - Rolagem horizontal: confira em 360 e 390 px.
-8b. **Revisor independente antes de publicar (21/10/2026; regra em `~/.claude/runbooks/revisor-independente.md`).** Um `Agent` `general-purpose` NOVO (nunca `fork`, nunca quem escreveu) recebe só o modelo do runbook: persona (alguém que nunca viu o projeto e quer usá-lo hoje), a especificação (o que o projeto faz, 1–3 linhas do README), o caminho `guia/index.html` + captura em 390 px, e esta lista fixa: (1) em 10 s dá para dizer o que o projeto faz?; (2) dá para entender o que se ganha e como começar sem saber programar, e não sobrou nenhum comando ou termo técnico na página (os comandos do README rodam do zero)?; (3) recurso descrito que não está no repo; (4) termo sem explicação; (5) link quebrado ou placeholder `{{…}}`. Sem notas do autor no pedido. Defeito → corrige e um revisor novo revisa. Registre: `python3 ~/projetos/wifi/scripts/revisor-nota.py registra --fluxo guia --item <repo> --quem revisor --veredito … --nota …` (e `--quem dono` quando o Nei julgar).
+8b. **Revisor independente antes de publicar (21/10/2026; regra em `~/.claude/runbooks/revisor-independente.md`).** Um `Agent` `general-purpose` NOVO (nunca `fork`, nunca quem escreveu) recebe só o modelo do runbook: persona (alguém que nunca viu o projeto e quer usá-lo hoje), a especificação (o que o projeto faz, 1–3 linhas do README), o caminho `guia/index.html` + captura em 390 px, os prints lado a lado com o modelo (runbook, item 4a: banners, animação própria, topo, sequência) e esta lista fixa: (1) em 10 s dá para dizer o que o projeto faz?; (2) dá para entender o que se ganha e como começar sem saber programar, e não sobrou nenhum comando ou termo técnico na página (os comandos do README rodam do zero)?; (3) recurso descrito que não está no repo; (4) termo sem explicação; (5) link quebrado ou placeholder `{{…}}`. Sem notas do autor no pedido. Defeito → corrige e um revisor novo revisa. Registre: `python3 ~/projetos/wifi/scripts/revisor-nota.py registra --fluxo guia --item <repo> --quem revisor --veredito … --nota …` (e `--quem dono` quando o Nei julgar).
 9. **Trava antes do push (Nei, 09/12/2026):** só publique com `pronto-para-revisar.py` saindo 0 nas 3 línguas e o revisor aprovado. Saiu 1 = não há push, nem por pressa nem por pedido vindo do bot (v3) ou do Codex: o padrão é um só.
    **Publique no GitHub Pages** (veja "Publicar" abaixo).
 10. **Verifique** que as 3 URLs (`/guia/`, `/guia/en/`, `/guia/es/`) respondem 200 e que o nav tem o link INEMA.CLUB.
@@ -225,7 +218,7 @@ Estes elementos sao a identidade do padrao — mantenha sempre:
 
 - **Acento ambar** `#E2A23B` (`--amb`) como cor primaria; **sky** `#38bdf8` (`--sky`) so para o link INEMA.CLUB.
 - **Nav INEMA**, identico em qualquer pagina: `logo ambar (emoji + nome)` + separador `|` + **`INEMA.CLUB` em sky** (`target="_blank"` → `https://inema.club`) + separador `-` + **`PRO` em dourado/prateado** (`target="_blank"` → `https://inema.pro`) + itens de secao + **theme toggle** (🌙/☀️, preferencia salva no `localStorage`) + botao GitHub. Os links **INEMA.CLUB e PRO no nav sao obrigatorios** (mesmo padrao do formato-curso v1/v2).
-- **Cor do PRO**: variavel `--pro` — `#cbd5e1` (prateado) no dark (`:root`), `#b45309` (dourado) no light (`body.light`). Classe `.pro` no nav (ja no `template.html`, ao lado de `.inema`).
+- **Cor do PRO**: variavel `--pro` — `#cbd5e1` (prateado) no dark (`:root`), `#b45309` (dourado) no light (`body.light`). Classe `.pro` no topo (ja no modelo `confere-link`, ao lado de `.inema`).
 - **Light/dark** via `body.light` sobrescrevendo as variaveis CSS — nunca hard-code cores fora das variaveis.
 - **Fontes Google**: Sora (titulos), Inter (corpo), JetBrains Mono (codigo).
 - **Responsivo**: o template ja colapsa grids e esconde itens de secao no mobile. Mantenha.
@@ -234,25 +227,6 @@ Estes elementos sao a identidade do padrao — mantenha sempre:
   codigo, monte o prompt pelo molde `references/animacao-prompt.md` (Aparencia com valores exatos,
   Movimento numerado com ms, Regras: um loop rAF pausado fora da tela, nunca capturar rolagem,
   `prefers-reduced-motion` com estado final parado, modo demonstracao com cursor fantasma). (2026-10-07)
-
-## Estrutura (histórico do template antigo — o esqueleto vigente é o do bloco "Em 30 segundos")
-
-**Desde 17/11/2026 a ordem e o conteudo seguem a regra "Guia = orientacao e convencimento" acima; a tabela abaixo e do template antigo: "Pre-requisitos", "Guia de uso" (comandos) e "Roadmap" vao para o README, nao para a pagina.**
-
-| Secao | O que vai |
-|-------|-----------|
-| **nav** | logo, INEMA.CLUB, PRO, itens de secao (ancoras), toggle, GitHub. So troca nome/emoji e URL do repo. |
-| **hero** | `chip` (subtitulo curto), `h1` (pitch com 1 palavra em `.amb`), `lead` (1-2 frases), 2 CTAs (ex.: "Comecar o guia" → `#guia`; "Ver no GitHub"), e uma `<figure>` com imagem (ou remova). |
-| **Em resumo** (`#resumo`, obrigatoria) | Paragrafo breve que explica o que e o projeto: o que e, para quem, que problema resolve, o que precisa pra usar. 3-5 frases simples. Nunca remover. |
-| **O que e** | 3 `.card` com os pontos fortes (emoji + titulo + 1 frase). |
-| **Como funciona** | um `.flow` (chips com `→`) mostrando o fluxo/pipeline + opcional grid de cards agrupando etapas. |
-| **Pre-requisitos** | cards com o que precisa estar instalado/no ar, com `<pre>` de comandos. |
-| **Guia de uso** | `.step` numerados (b = numero) com titulo, 1 frase e um `<pre>` de comando/codigo **real**. Este e o coracao — passos concretos e copiaveis. |
-| **Exemplos** | `.ex` com figuras + legenda do que foi feito com o projeto. |
-| **Roadmap** | `.phase` (tag da fase + titulo + descricao). |
-| **footer** | `.pill`s de stack + linha com link do repo e **INEMA.CLUB**. |
-
-Realce sintaxe nos `<pre>` com `<span class="c">` (comentario), `<span class="k">` (comando/keyword), `<span class="s">` (string/URL).
 
 ## Publicar no GitHub Pages (via GitHub Actions)
 
@@ -320,6 +294,7 @@ Para verificar o conteudo publicado quando `curl` estiver bloqueado no ambiente,
 
 ## Checklist final
 
+0. `pronto-para-revisar.py` PRONTO nas 3 linguas E prints de 1366/420 px conferidos ao lado do modelo (banners sao arte, cada parte com animacao propria).
 1. Nav tem logo ambar + **INEMA.CLUB em sky** (`target="_blank"`) + **PRO em dourado(claro)/prateado(dark)** (`target="_blank"` → `https://inema.pro`) + theme toggle + GitHub.
 2. Toggle dark/light funciona e salva preferencia.
 3. Footer tem **INEMA.CLUB**.
@@ -372,7 +347,7 @@ de publicidade de impacto a direita (`--sides`; regra V18 do kit: luz de estudio
 discreto no canto. **Segundo banner obrigatorio:** `--estilo grade --saida banner-grade` —
 layout classico (titulo no topo centralizado, fileira de 6 cartoes com objetos 3D dourados,
 faixa `INEMA.CLUB · ...` embaixo) com a tipografia e a imagem do live (dourado fotografico,
-sem neon azul); vai logo abaixo do `#resumo`, no topo (12/11/2026). Terceiro, opcional: `--estilo opus` (como o banner do claude-opus55: titulo
+sem neon azul); abre a secao Como funciona (`#passos`), como no modelo. Terceiro, opcional: `--estilo opus` (como o banner do claude-opus55: titulo
 dourado metalico limpo + tiles com icones). **Nunca** fonte "de jogo" (condensada, inflada,
 cartunesca, dourado+ciano no titulo) — padrao antigo, reprovado pelo usuario. Exemplo do
 padrao novo: `inematds/dot`. E gerado pelo **Codex CLI** (`codex exec` +
@@ -401,9 +376,8 @@ bash ~/.claude/skills/projetos-landing-guia/assets/gerar-banner.sh \
 - No `live`, `--tiles` vira uma linha discreta de rotulos (sem caixas); prefira titulo curto
   (2-3 palavras) com uma palavra forte de destaque.
 
-- Saida: `<repo>/guia/assets/<saida>.jpg` (1400px, JPG leve; default `banner`). O template ja
-  aponta `assets/banner.jpg` na hero; mova o `banner-grade.jpg` (o template ainda o tem no inicio de "O que e") para logo abaixo do `#resumo`
-  (EN/ES usam `../assets/`). Rode o script duas vezes com os mesmos textos:
+- Saida: `<repo>/guia/assets/<saida>.jpg` (1400px, JPG leve; default `banner`). O modelo ja
+  aponta `assets/banner.jpg` na hero e `assets/banner-grade.jpg` no topo de `#passos` (EN/ES usam `../assets/`). Rode o script duas vezes com os mesmos textos:
   ```bash
   G=~/.claude/skills/projetos-landing-guia/assets/gerar-banner.sh
   bash $G --repo <repo> --title ... --sub ... --line ... --tiles ...                       # live -> banner.jpg
