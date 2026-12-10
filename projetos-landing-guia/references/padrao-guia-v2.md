@@ -6,7 +6,21 @@ mais antiga do SKILL.md (ordem de 17/11, "O ganho", "No seu dia", nav antiga), *
 **Modelo vigente (desde 09/12/2026):** `inematds/confere-link` → `guia/index.html` (PT), `guia/en/`, `guia/es/`.
 Não copie do antigo `assets/historico/template-v1-antigo.html` nem do `espera-sem-voce` (o primeiro está desatualizado; o segundo tem o banner
 centralizado e não tem hreflang, e espalhou esses dois defeitos para os guias de 07/12). O esqueleto abaixo é
-conferido por `~/projetos/wifi/scripts/pronto-para-revisar.py` (função `estrutura`).
+conferido por `~/projetos/wifi/scripts/pronto-para-revisar.py` (funções `estrutura` e `itens_1012`).
+
+## Itens que não saem (conferidos pela trava desde 10/12/2026)
+
+A "nav antiga" que este arquivo substitui é a lista de itens de seção do topo, não a marca INEMA. Continua obrigatório
+(Nei, 10/12/2026: pare-e-pense-2027 e cabe-no-orcamento saíram do Codex sem estes itens e passaram na trava):
+1. **Topo:** logo do projeto | **INEMA.CLUB** (`https://inema.club`) - **PRO** (`https://inema.pro`), como no modelo.
+2. **Tema claro/escuro** com a escolha salva no `localStorage`.
+3. **Na prática (`#comecar`):** card "Onde baixar?" com o link do repositório `https://github.com/inematds/<repo>`.
+4. **As partes (seção entre `#passos` e `#importantes`):** animação à esquerda em cada faixa (loop
+   `requestAnimationFrame`, Pausar/Repetir; molde em `animacao-prompt.md`) e **tabela de comparação no fim**.
+5. **MEDIDO (`#prova`):** por enquanto só aviso; a decisão de barrar é do Nei.
+
+Leia o `SKILL.md` e este arquivo **inteiros** (sem `rg`/`sed` por trechos) antes de escrever: as duas sessões de
+10/12 leram em pedaços e pularam essas regras. Comece copiando o modelo e troque só o conteúdo.
 
 ## Por que mudou
 
