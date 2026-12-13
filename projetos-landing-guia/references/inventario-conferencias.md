@@ -19,6 +19,7 @@ humano/revisor pelo print lado a lado com o modelo (runbook do revisor, item 4a)
 | `#video` com embed ou a marca D21 | script |
 | 3 hreflang; EN/ES existem; links respondem; nada de `{{…}}`; aspa aberta | script |
 | PRO no topo, tema, repo no `#comecar`, partes com tabela, animação, banners 16:9 ≥ 1200 px | script (10/12, chaves) |
+| Corpo: foto por perfil, quem faz cada passo, questões numeradas, pedido com copiar, `<details>`, fecho, rótulos (itens 1, 2, 4, 6 e 8 abaixo) | script (12/12, chaves) |
 | MEDIDO (`#prova`) | aviso (decisão pendente) |
 | Chamada D20 (inventário/superlativo no título) | aviso |
 | README PT/EN/ES, "O processo", card no portal, autor dos commits | auditoria diária 23:50 |

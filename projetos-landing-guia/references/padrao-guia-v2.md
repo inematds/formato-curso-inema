@@ -25,6 +25,17 @@ A "nav antiga" que este arquivo substitui é a lista de itens de seção do topo
    10/12: três caixas "1 2 3" em 1280x400). Se o Codex image_gen falhar, PARE e avise o Nei. (confere: banners)
 5. **MEDIDO (`#prova`):** por enquanto só aviso; a decisão de barrar é do Nei. (aviso: prova)
 
+7. **Corpo com as peças do modelo** (Nei, 12/12/2026: os 5 guias da série Astra saíram do Codex com o CSS do modelo e o
+   corpo inventado, e passaram na trava). A quantidade de itens segue o projeto; a forma de cada seção não muda:
+   foto em cada perfil de `#quem` (confere: quem); cada passo diz quem faz (Você / A IA / O programa) e o "Por quê"
+   (confere: passos); questões numeradas em `#importantes` (confere: questoes); `#comecar` com a lista de passos e o
+   pedido com botão de copiar (confere: pratica); perguntas em `<details>` (confere: faq); fecho com pergunta de
+   verdade + "grátis no inema.club" (confere: fecho); rótulo grande (`kicker`) nas seções (confere: rotulos).
+
+**Guia novo começa pelo comando**, não por cópia à mão:
+`python3 ~/.claude/skills/projetos-landing-guia/assets/novo-guia.py <repo>` cria o corpo com todas as peças e um
+`{{TROCAR: …}}` em cada texto; `--monta` gera o PT; `--idiomas` traduz e monta os três.
+
 Leia o `SKILL.md` e este arquivo **inteiros** (sem `rg`/`sed` por trechos) antes de escrever: as duas sessões de
 10/12 leram em pedaços e pularam essas regras. Comece copiando o modelo e troque só o conteúdo.
 

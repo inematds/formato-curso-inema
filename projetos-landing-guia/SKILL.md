@@ -13,7 +13,7 @@ Gera uma **pagina unica** (`guia/index.html` self-contained, sem build) que serv
 
 ## Em 30 segundos (vale para Claude, Codex e bot — Nei, 09/12/2026)
 
-1. **Modelo = `~/projetos/confere-link/guia/`** (PT, `en/`, `es/`). Copie dele. Não existe outro template: o antigo foi para `assets/historico/` e não deve ser usado.
+1. **Modelo = `~/projetos/confere-link/guia/`** (PT, `en/`, `es/`). Comece por `python3 ~/.claude/skills/projetos-landing-guia/assets/novo-guia.py <repo>`: ele traz o layout inteiro do modelo e você só preenche o conteúdo (depois `--monta` e `--idiomas`). Nunca invente o corpo da página. Não existe outro template: o antigo foi para `assets/historico/` e não deve ser usado.
 2. Esqueleto fixo do padrão v2 (`references/padrao-guia-v2.md`): manchete de 3 batidas → hero com banner (.f2) e foto (.f1) → resumo → quem → passos (com banner-grade) → … → importantes → precisa → comecar → perguntas, + `#video` (embed ou a marca D21). Banner com texto: um por idioma.
 3. **Antes de cada push e depois de cada mudança:** `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py <repo>` até "PRONTO". O mesmo script roda sozinho no `pre-push` global do git (`~/projetos/wifi/git-hooks/`) e barra o push de guia fora do padrão, venha de onde vier o agente.
 4. `--sem-estrutura` só vale para os guias de `~/projetos/wifi/scripts/guias-antigos.txt`; em guia novo o script ignora a opção.
