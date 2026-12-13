@@ -271,7 +271,7 @@ TAG = re.compile(r"<(/?[a-zA-Z][a-zA-Z0-9]*)")
 PEDIDO = '''Traduza do português do Brasil para {lingua} o trecho de página HTML abaixo. Devolva SÓ o trecho traduzido, sem cerca de código nem comentário.
 Regras: mesma estrutura, tags, classes, ids, data-*, src, href, números, comentários <!-- --> e atalhos @@…@@ sem mudar. Traduza texto, alt e aria-label{extra}.
 Público leigo: frases curtas e naturais, sem tradução literal. Nomes próprios (INEMA, GPT-6.3 Astra, Claude Code, Codex, nomes de modelos e testes) não mudam.
-Datas por extenso no padrão da língua (13/12/2026 = {data}). Decimais: {dec}. Um termo só para cada coisa, do começo ao fim. O kit está em português: nome de botão ou opção dele fica em português. Frases dentro de <span class="l"> têm no máximo 32 caracteres cada uma, completas e naturais.
+Datas por extenso no padrão da língua (13/12/2026 = {data}). Decimais: {dec}. Um termo só para cada coisa, do começo ao fim. O kit está em português: nome de botão ou opção dele fica em português. Frases dentro de <span class="l"> têm no máximo 25 caracteres cada uma, completas e naturais.
 Glossário: {glos}
 
 {texto}'''
