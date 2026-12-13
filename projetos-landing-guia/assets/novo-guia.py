@@ -215,6 +215,7 @@ def monta(repo, raiz, out, lang, forcar):
                  "@@PLAYBOOK@@": f"{gh}/blob/main/{play}", "@@OK@@": OK, "@@SUB@@": "" if pt else lang + "/",
                  "@@SOPT@@": f[3]}.items():
         b = b.replace(a, c)
+    b = re.sub(r"(<button[^>]*\bdata-btn\b[^>]*>)[^<]*", lambda m: m.group(1) + UI[lang]["pausar"], b)
     if not pt:
         b = b.replace('src="assets/', 'src="../assets/')
         b = re.sub(r"assets/(banner(?:-grade)?)\.jpg", rf"assets/\1-{lang}.jpg", b)
@@ -271,7 +272,7 @@ TAG = re.compile(r"<(/?[a-zA-Z][a-zA-Z0-9]*)")
 PEDIDO = '''Traduza do português do Brasil para {lingua} o trecho de página HTML abaixo. Devolva SÓ o trecho traduzido, sem cerca de código nem comentário.
 Regras: mesma estrutura, tags, classes, ids, data-*, src, href, números, comentários <!-- --> e atalhos @@…@@ sem mudar. Traduza texto, alt e aria-label{extra}.
 Público leigo: frases curtas e naturais, sem tradução literal. Nomes próprios (INEMA, GPT-6.3 Astra, Claude Code, Codex, nomes de modelos e testes) não mudam.
-Datas por extenso no padrão da língua (13/12/2026 = {data}). Decimais: {dec}. Um termo só para cada coisa, do começo ao fim. O kit está em português: nome de botão ou opção dele fica em português. Frases dentro de <span class="l"> têm no máximo 25 caracteres cada uma, completas e naturais.
+Datas por extenso no padrão da língua (13/12/2026 = {data}). Decimais: {dec}. Um termo só para cada coisa, do começo ao fim. O kit está em português: só o nome de botão ou opção da tela dele fica em português, entre aspas; todo o resto se traduz, inclusive nomes de modos e o texto do pedido. Frases dentro de <span class="l"> têm no máximo 25 caracteres cada uma, completas e naturais.
 Glossário: {glos}
 
 {texto}'''
