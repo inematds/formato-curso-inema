@@ -9,6 +9,7 @@ Aqui o CSS, o topo, o rodapé, o tema, o botão Copiar e o motor de animação v
                                  cada texto a escrever vem como {{TROCAR: exemplo do modelo}}
   novo-guia.py <repo> --monta    corpo.<lang>.html -> guia/index.html (e guia/en/, guia/es/ se já houver corpo)
   novo-guia.py <repo> --idiomas  traduz o corpo PT para EN e ES pelo inema-traduz (só o trecho que mudou) e monta os 3
+  novo-guia.py <repo> --guarda   corrigiu corpo.en/es à mão: guarda a correção e monta (senão o próximo --idiomas a perde)
   --forcar                       refaz o corpo, ou sobrescreve um guia que foi mexido à mão depois da montagem
 
 Atalhos no corpo: @@KIT@@ @@REPO@@ @@README@@ @@PLAYBOOK@@ @@OK@@ (ícone ✓) @@SUB@@ (''|en/|es/) @@SOPT@@ (aviso "em português").
@@ -31,9 +32,9 @@ TRADUZ = P / "wifi/scripts/inema-traduz"
 UI = {
     "pt": dict(temaClaro="Tema claro", temaEscuro="Tema escuro", copiado="Copiado", avisoCopiado="Pedido copiado.",
                selecione="Selecione o texto e copie", pausar="Pausar", repetir="Repetir"),
-    "en": dict(temaClaro="Light theme", temaEscuro="Dark theme", copiado="Copied", avisoCopiado="Request copied.",
+    "en": dict(temaClaro="Light theme", temaEscuro="Dark theme", copiado="Copied", avisoCopiado="Prompt copied.",
                selecione="Select the text and copy", pausar="Pause", repetir="Replay"),
-    "es": dict(temaClaro="Tema claro", temaEscuro="Tema oscuro", copiado="Copiado", avisoCopiado="Pedido copiado.",
+    "es": dict(temaClaro="Tema claro", temaEscuro="Tema oscuro", copiado="Copiado", avisoCopiado="Instrucción copiada.",
                selecione="Selecciona el texto y copia", pausar="Pausar", repetir="Repetir"),
 }
 FIXO = {"pt": ("Seções", "Idioma", "Rodapé", ""), "en": ("Sections", "Language", "Footer", " (in Portuguese)"),
@@ -270,17 +271,17 @@ TAG = re.compile(r"<(/?[a-zA-Z][a-zA-Z0-9]*)")
 PEDIDO = '''Traduza do português do Brasil para {lingua} o trecho de página HTML abaixo. Devolva SÓ o trecho traduzido, sem cerca de código nem comentário.
 Regras: mesma estrutura, tags, classes, ids, data-*, src, href, números, comentários <!-- --> e atalhos @@…@@ sem mudar. Traduza texto, alt e aria-label{extra}.
 Público leigo: frases curtas e naturais, sem tradução literal. Nomes próprios (INEMA, GPT-6.3 Astra, Claude Code, Codex, nomes de modelos e testes) não mudam.
-Decimais: {dec}. Frases dentro de <span class="l"> têm no máximo 32 caracteres cada uma, completas e naturais.
+Datas por extenso no padrão da língua (13/12/2026 = {data}). Decimais: {dec}. Um termo só para cada coisa, do começo ao fim. O kit está em português: nome de botão ou opção dele fica em português. Frases dentro de <span class="l"> têm no máximo 32 caracteres cada uma, completas e naturais.
 Glossário: {glos}
 
 {texto}'''
-LING = {"en": ("inglês (EUA)", "ponto (67.3%)", "'você'='you'; 'Como no dia a dia:'='Like in everyday life:'; 'Por quê'='Why'; 'O programa'='The program'; 'Você'='You'; 'A IA'='The AI'; 'EM UMA FRASE'='In one sentence'; 'PARA QUEM'='Who it is for'; 'NA PRÁTICA'='In practice'; 'MEDIDO'='Measured'; 'PERGUNTAS'='Questions'"),
-        "es": ("espanhol da América Latina (tú)", "vírgula (67,3%)", "'Como no dia a dia:'='Como en el día a día:'; 'Por quê'='Por qué'; 'O programa'='El programa'; 'Você'='Tú'; 'A IA'='La IA'; 'EM UMA FRASE'='En una frase'; 'PARA QUEM'='Para quién'; 'NA PRÁTICA'='En la práctica'; 'MEDIDO'='Medido'; 'PERGUNTAS'='Preguntas'")}
+LING = {"en": ("inglês (EUA)", "ponto (67.3%), dólar como US$44", "'você'='you'; 'Como no dia a dia:'='Like in everyday life:'; 'Por quê'='Why'; 'O programa'='The program'; 'Você'='You'; 'A IA'='The AI'; 'EM UMA FRASE'='In one sentence'; 'PARA QUEM'='Who it is for'; 'NA PRÁTICA'='In practice'; 'MEDIDO'='Measured'; 'PERGUNTAS'='Questions'; 'o pedido' para a IA='the prompt'; 'É técnico?'='Are you technical?'; medidas e expressões no uso dos EUA", "December 13, 2026"),
+        "es": ("espanhol da América Latina (tú)", "vírgula (67,3%)", "'Como no dia a dia:'='Como en el día a día:'; 'Por quê'='Por qué'; 'O programa'='El programa'; 'Você'='Tú'; 'A IA'='La IA'; 'EM UMA FRASE'='En una frase'; 'PARA QUEM'='Para quién'; 'NA PRÁTICA'='En la práctica'; 'MEDIDO'='Medido'; 'PERGUNTAS'='Preguntas'; 'o pedido' para a IA='la instrucción'; 'É técnico?'='¿Tienes perfil técnico?'; nota de prova='puntaje'; sem repetir o pronome 'tú' antes do verbo", "13 de diciembre de 2026")}
 
 
 def traduz(txt, lang, json_=False):
     l = LING[lang]
-    ped = PEDIDO.format(lingua=l[0], dec=l[1], glos=l[2], texto=txt,
+    ped = PEDIDO.format(lingua=l[0], dec=l[1], glos=l[2], data=l[3], texto=txt,
                         extra=", e os valores do JSON (as chaves e os #links não)" if json_ else "")
     for _ in range(3):
         r = subprocess.run([str(TRADUZ)], input=ped, capture_output=True, text=True, timeout=900)
@@ -297,12 +298,34 @@ def traduz(txt, lang, json_=False):
     sai(f"tradução {lang} falhou 3 vezes (tags ou atalhos mudaram): {txt[:90]!r} {r.stderr[-200:]}")
 
 
+def partes_de(corpo):
+    return [x for x in re.split(r"(?=<section|<!-- VIDEO)", corpo) if x.strip()]
+
+
+def guarda(out):
+    """Correção feita à mão em corpo.en/es.html entra na memória da tradução, para o próximo --idiomas não a perder."""
+    arq = out / "traducao.json"
+    cache = json.loads(arq.read_text()) if arq.exists() else {}
+    mp, cp, _ = le_corpo(out / "corpo.pt.html")
+    for l in LING:
+        ml, cl, _ = le_corpo(out / f"corpo.{l}.html")
+        a, b = [json.dumps(mp, ensure_ascii=False)] + partes_de(cp), [json.dumps(ml, ensure_ascii=False)] + partes_de(cl)
+        if len(a) != len(b):
+            sai(f"corpo.{l}.html tem {len(b)} trechos e o PT tem {len(a)}")
+        for x, y in zip(a, b):
+            if TAG.findall(x) != TAG.findall(y):
+                sai(f"corpo.{l}.html: as tags deste trecho não são as do PT: {x[:80]!r}")
+            cache[l + hashlib.sha256(x.encode()).hexdigest()] = y
+    arq.write_text(json.dumps(cache, ensure_ascii=False))
+    print("correções de EN/ES guardadas")
+
+
 def idiomas(out):
     pt = (out / "corpo.pt.html").read_text(encoding="utf-8")
     if "{{TROCAR" in pt:
         sai("o corpo em português ainda tem {{TROCAR…}}; termine o PT antes de traduzir")
     meta, corpo, css = le_corpo(out / "corpo.pt.html")
-    partes = [x for x in re.split(r"(?=<section|<!-- VIDEO)", corpo) if x.strip()]
+    partes = partes_de(corpo)
     cache_arq = out / "traducao.json"
     cache = json.loads(cache_arq.read_text()) if cache_arq.exists() else {}
     mj = json.dumps(meta, ensure_ascii=False)
@@ -330,9 +353,11 @@ def main(a):
     repo, forcar = raiz.name, "--forcar" in a
     out = P / "output" / f"{repo}-guia"
     out.mkdir(parents=True, exist_ok=True)
+    if "--guarda" in a:
+        guarda(out)
     if "--idiomas" in a:
         idiomas(out)
-    if "--idiomas" in a or "--monta" in a:
+    if "--guarda" in a or "--idiomas" in a or "--monta" in a:
         for l in ("pt", "en", "es"):
             if (out / f"corpo.{l}.html").exists():
                 monta(repo, raiz, out, l, forcar)
