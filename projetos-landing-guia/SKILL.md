@@ -22,6 +22,12 @@ Gera uma **pagina unica** (`guia/index.html` self-contained, sem build) que serv
 6. **Itens que não saem** (lista em `references/padrao-guia-v2.md`, cada um conferido pela trava): topo INEMA.CLUB - PRO, tema salvo, card "Onde baixar?" com o repo, partes com animação própria + tabela, e banners que são ARTE (`assets/gerar-banner.sh`, Codex `image_gen`), nunca caixas desenhadas por script.
 7. **Antes de dizer "pronto", olhe:** prints de 1366 e 420 px do guia ao lado dos do modelo. Imagem que não aparece não se explica com "lazy load" sem abrir o arquivo.
 8. Leia esta skill e o `padrao-guia-v2.md` **inteiros**, não por trechos (`sed`/`rg`): em 10/12 duas sessões leram em pedaços e pularam regras.
+9. **FOCO antes de escrever (Nei, 16/12/2026, dez-dimensoes: "não está claro se quero ensinar as 10 dimensões, mostrar o erro ou o quê").** Antes do primeiro texto, grave no rascunho (`~/projetos/output/<repo>-guia/FOCO.md`) quatro linhas:
+   - **Pedido:** o pedido do Nei copiado entre aspas, palavra por palavra (do Telegram, do bot ou do terminal; procure com `recall` se veio de outra sessão). Nunca a leitura de outro agente no lugar dele.
+   - **Promessa:** UMA frase, em "você", que sai do pedido. É dela que nascem o h1, o lead, o banner e o card do portal.
+   - **Público:** UM leitor. Os cartões "É para você se…" são três situações desse leitor, não três públicos.
+   - **Travas:** o que a página não pode afirmar (ex.: "não vender metáfora como física"). Trava é cuidado de redação, nunca título, seção ou argumento de venda.
+   Toda seção da página serve à promessa; assunto que não serve vira uma nota curta ou sai. Pedido que admite dois focos → pergunte ao Nei antes de escrever. **Ao passar o guia para outro agente (subagente, `claude -p`, Codex), o briefing leva o FOCO.md inteiro, com o pedido entre aspas.** O revisor recebe o mesmo pedido entre aspas e responde `foco` (runbook, item 4b).
 
 O resto desta página é o detalhe de cada regra; quando conflitar com o bloco acima ou com o v2, vale o bloco acima. Regras que o v2 substituiu estão em `assets/historico/SKILL-regras-substituidas.md` (não use). O que a trava confere e o que só o revisor vê: `references/inventario-conferencias.md`.
 
