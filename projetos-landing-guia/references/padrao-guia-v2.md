@@ -82,7 +82,7 @@ Lendo só o topo, a pessoa sabe: o que é, se é para ela, o que ganha, o que fa
 7. **ANTES DE INSTALAR** (`#precisa`): "Você precisa de" × "O kit não promete".
 8. **NA PRÁTICA** (`#comecar`): os passos curtos que a pessoa faz (2 a 4) + o **pedido para copiar** (botão Copiar) + 3 cartões:
    "Quer só entender, sem instalar?", "Onde baixar?", "É técnico?" (→ README).
-9. **VÍDEOS** (`#video`): capas dos vídeos com play (abrem o YouTube).
+9. **VÍDEOS** (`#video`): só as marcas `<!-- VIDEOS:INICIO -->`/`<!-- VIDEOS:FIM -->`; o `~/projetos/guia-videos` gera as capas com play (o vídeo toca na página ao clicar) em 5 grupos: explicativo, funcionando, o que produz, Shorts e veja também (D37, 15/12/2026).
 10. **MEDIDO** (`#prova`): números grandes com a fonte e a data; nada sem medição.
 11. **PERGUNTAS** (`#perguntas`): FAQ em `<details>`.
 12. **Fecho:** pergunta de verdade + "grátis no inema.club, direto na internet" + botão para o pedido.
