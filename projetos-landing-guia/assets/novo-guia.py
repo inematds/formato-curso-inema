@@ -210,7 +210,9 @@ def monta(repo, raiz, out, lang, forcar):
   </nav>
   <button class="tema" id="tema" type="button">{UI[lang]["temaClaro"]}</button>
 </div></footer>'''.replace('{"pt": "kit do INEMA", "en": "an INEMA kit", "es": "kit de INEMA"}',
-                             {"pt": "kit do INEMA", "en": "an INEMA kit", "es": "kit de INEMA"}[lang])
+                             # meta "tipo": "guia" = projeto só de leitura, sem kit (dez-dimensoes, 16/12/2026)
+                             ({"pt": "guia do INEMA", "en": "an INEMA guide", "es": "guía de INEMA"} if str(meta.get("tipo", "")).lower() in ("guia", "guía", "guide")
+                              else {"pt": "kit do INEMA", "en": "an INEMA kit", "es": "kit de INEMA"})[lang])
     for a, c in {"@@KIT@@": up + "kit/", "@@REPO@@": gh, "@@README@@": f"{gh}/blob/main/README{suf}.md",
                  "@@PLAYBOOK@@": f"{gh}/blob/main/{play}", "@@OK@@": OK, "@@SUB@@": "" if pt else lang + "/",
                  "@@SOPT@@": f[3]}.items():
