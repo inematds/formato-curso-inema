@@ -108,7 +108,12 @@ def esqueleto(repo):
         x.replace_with(BeautifulSoup(cena, "html.parser"))
     v = s.select_one("#video")
     if v:
-        v.replace_with(Comment(f" VIDEO: explicavideo {repo} "))
+        # D37 (15/12/2026): seção #video com as marcas do guia-videos. A marca solta "<!-- VIDEO: … -->" fazia o
+        # guia_videos.py pôr o bloco fora de seção e a trava do pre-push barrar (mostre-em-video e robo-pela-peca, 16/12).
+        v.replace_with(BeautifulSoup(
+            '<section id="video" data-gv-secao hidden><div class="wrap">\n<p class="kicker">Vídeos</p>\n'
+            '<h2>Veja o projeto em vídeo</h2>\n<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->\n'
+            '<!-- VIDEOS:FIM -->\n</div></section>', "html.parser"))
     curto = lambda t: re.sub(r"\s+", " ", t).strip()
     blocos = ["p", "li", "h2", "h3", "td", "th", "summary", "pre", "strong", "span", "b"]
     feitos = set()
