@@ -153,6 +153,8 @@ def esqueleto(repo):
     txt = txt.replace("https://github.com/inematds/confere-link", "@@REPO@@").replace('id="respostas"', 'id="jeitos"')
     txt = txt.replace('href="#respostas"', 'href="#jeitos"').replace('href="#verificar"', 'href="#jeitos"')
     txt = txt.replace("confere-link", repo)
+    # o guia_videos.py só reconhece esta forma exata da abertura (o BeautifulSoup escreve data-gv-secao="" hidden="")
+    txt = re.sub(r'<section (?=[^>]*id="video")[^>]*>', '<section id="video" data-gv-secao hidden>', txt)
     # o cartão "Onde baixar?" e "É técnico?" já saem com os links certos
     txt = re.sub(r"(<h3>Onde baixar\?</h3>\s*<p[^>]*>).*?</p>", rf'\1{{{{TROCAR: se há instalador ou não}}}} O repositório é <a href="@@REPO@@" target="_blank" rel="noopener">github.com/inematds/{repo}</a>.</p>', txt, flags=re.S)
     txt = re.sub(r"(<h3>É técnico\?</h3>\s*<p[^>]*>).*?</p>", r'\1Os comandos e os arquivos estão no <a href="@@README@@" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="@@PLAYBOOK@@" target="_blank" rel="noopener">playbook</a>.</p>', txt, flags=re.S)
