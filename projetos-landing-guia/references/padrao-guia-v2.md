@@ -79,6 +79,8 @@ Lendo só o topo, a pessoa sabe: o que é, se é para ela, o que ganha, o que fa
 6. **QUESTÕES IMPORTANTES** (`#importantes`): as dúvidas que travam a decisão, **numeradas** (1, 2…) dentro de
    uma seção só, cada uma com imagem, os blocos de resposta e a analogia (ex.: "E se o trabalho nunca voltar?",
    "Como a IA nova sabe o que já foi feito?").
+   Depois dela, em projeto que usa IA ou API: **O QUE GASTA IA** (`#custos`, D40, 22/12/2026), com 3 cartões e a tabela
+   por etapa que mostra a variável, nunca o modelo. Regras no `SKILL.md`; molde em `r7ex/guia`.
 7. **ANTES DE INSTALAR** (`#precisa`): "Você precisa de" × "O kit não promete".
 8. **NA PRÁTICA** (`#comecar`): os passos curtos que a pessoa faz (2 a 4) + o **pedido para copiar** (botão Copiar) + 3 cartões:
    "Quer só entender, sem instalar?", "Onde baixar?", "É técnico?" (→ README).
