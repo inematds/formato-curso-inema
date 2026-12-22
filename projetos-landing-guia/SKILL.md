@@ -333,7 +333,7 @@ o PRO leem `capa/capa.png`). O `hero.png` que sai junto e o **fallback** da hero
 ```bash
 node ~/.claude/skills/capa-inema/assets/gerar-capa.cjs --repo <pasta-do-repo> \
   --title "<título do projeto>" --cat "<categoria>" \
-  --save-raw <pasta-do-repo>/guia/assets/hero.png --gerador auto
+  --save-raw <pasta-do-repo>/guia/assets/hero.png --gerador codex
 ```
 
 Isso grava **duas coisas na mesma chamada** (uma única geração de imagem, sem desperdiçar
@@ -343,12 +343,10 @@ uma segunda chamada ao gerador):
   hero da própria página de guia (o template já referencia esse caminho).
 
 - **Layout default = `split`** (texto à esquerda + imagem à direita). Se o usuário pediu **"capa fb"** (full-bleed), acrescente `--layout fb`.
-- **`--gerador auto` e OBRIGATORIO aqui (desde 2026-09-21):** a arte da capa/hero do guia
-  sai do **Codex CLI (`image_gen`)**, nao mais do flux local. O `--gerador auto` cai sozinho
-  pro **inemaimg/flux2-klein** (`localhost:8000`) se o Codex falhar — confira o log
-  (`[capa] arte: codex/image_gen` vs `flux2-klein (fallback)`). Sem a flag a engine usa flux
-  (default dela, que atende as capas de CURSO). Custo: uma geracao de imagem na conta OpenAI
-  do Codex.
+- **`--gerador codex` e OBRIGATORIO aqui (Nei, 22/12/2026):** a arte da capa/hero do guia sai do
+  **Codex CLI (`image_gen`)**. Se o Codex falhar, o comando para com erro: PARE e avise o Nei. O
+  inemaimg/flux2-klein nao entra sozinho. Sem a flag a engine usa flux (default dela, que atende
+  as capas de CURSO). Custo: uma geracao de imagem na conta OpenAI do Codex.
 - Detalhes, opções e uso em lote: skill `capa-inema`.
 
 ## Banner hero + README — padrao desde 2026-09-14 (via Codex CLI)
