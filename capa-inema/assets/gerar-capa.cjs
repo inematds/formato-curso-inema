@@ -248,7 +248,7 @@ async function main(){
   console.log(`[capa] ${meta.slug} | layout=${layout} | cat=${meta.cat} | "${meta.title}"`);
   const [iw, ih] = layout === 'fb' ? [W, H] : [1024, 768];
   // --raw-in: a arte ja existe (gerada por outro modelo/ferramenta) e so falta a
-  // camada de texto INEMA por cima. Sem a flag nada muda: gera no inemaimg.
+  // camada de texto INEMA por cima. Sem a flag, a arte vem do --gerador.
   const rawIn = args['raw-in'] && args['raw-in'] !== true ? path.resolve(String(args['raw-in'])) : null;
   if (rawIn && !fs.existsSync(rawIn)) { console.error('--raw-in nao existe:', rawIn); process.exit(2); }
   // Ordem da arte com --gerador auto (default): --raw-in > Codex (image_gen) > reserva do painel > para.

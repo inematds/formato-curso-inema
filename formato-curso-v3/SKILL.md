@@ -175,5 +175,5 @@ node ~/.claude/skills/capa-inema/assets/gerar-capa.cjs --repo <pasta-do-repo> \
 ```
 
 - **Layout default = `split`** (texto à esquerda + imagem à direita). Se o usuário pediu **"capa fb"** (full-bleed), acrescente `--layout fb`.
-- Requer o **inemaimg** no ar (`localhost:8000`). A capa é gravada em `<repo>/capa/capa.png`.
+- A arte sai do **Codex** (`image_gen`); se ele falhar, só a reserva escolhida no painel, e sem reserva o comando para: avise o Nei. O inemaimg só com `--gerador flux`, a pedido. A capa é gravada em `<repo>/capa/capa.png`.
 - Detalhes, opções e uso em lote: skill `capa-inema`.

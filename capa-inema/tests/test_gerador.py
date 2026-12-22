@@ -55,7 +55,15 @@ class Gerador(unittest.TestCase):
             self.assertEqual((rc, self.local), (1, []), s)
             self.assertIn("nenhuma reserva definida", s)
             self.assertFalse((self.t / saida).exists())
-        self.assertEqual(self.capa("reserva", "--gerador", "codex")[0], 1)
+        for f in (self.capa, self.cena):                                  # quem pede só Codex não recebe outra coisa
+            rc, s = f("reserva", "--gerador", "codex")
+            self.assertEqual((rc, self.local, (self.t / "pedido").exists()), (1, [], False), s)
+
+    def test_arte_pronta_nao_chama_ninguem(self):
+        (self.t / "arte.png").write_bytes(PNG)
+        rc, s = self.capa("vazia", "--raw-in", self.t / "arte.png")
+        self.assertEqual((rc, self.local), (0, []), s)
+        self.assertIn("arte: raw-in", s)
 
     def test_cena_usa_a_reserva_e_o_local_so_a_pedido(self):
         rc, s = self.cena("reserva")
