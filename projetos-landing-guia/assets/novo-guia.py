@@ -48,6 +48,12 @@ CSS_EXTRA = '''
   .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
   .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
   .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
   .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
 '''
 JS_CENAS = '''/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
@@ -68,6 +74,25 @@ JS_CENAS = '''/* Um loop rAF só, parado fora da tela; movimento reduzido = esta
   kick();
 })();
 '''
+# D40 (Nei, 22/12/2026): mapa do que gasta IA. Mostra a variável que escolhe o modelo, nunca o modelo.
+CUSTOS = '''<!-- Projeto sem IA e sem API: apague esta seção inteira e deixe só o comentário <!- - SEM-IA: motivo - -> (sem os espaços) -->
+<section id="custos"><div class="wrap">
+<p class="kicker">O que gasta IA</p>
+<h2>Onde entra IA, onde é só programa e onde tem API</h2>
+<p class="sub">{{TROCAR: usar o projeto gera cobrança de IA por chamada? A IA roda em qual assinatura?}}</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 IA por assinatura</h3><p class="mut">{{TROCAR: o que a IA faz aqui. Gasta a cota, o limite de uso que já vem no seu plano.}}</p></div>
+<div class="bloco"><h3>⚙️ Programa na sua máquina</h3><p class="mut">{{TROCAR: o que roda no computador, sem gastar cota}}</p></div>
+<div class="bloco"><h3>🔌 API de serviço</h3><p class="mut">{{TROCAR: quais serviços são chamados, para quê, e se são grátis ou pagos}}</p></div>
+</div>
+<table class="tabela">
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td>{{TROCAR: uma linha por etapa real, levantada no código}}</td><td>{{TROCAR: 🧠 Codex}}</td><td>{{TROCAR: cota da assinatura}}</td><td><code>{{TROCAR: a variável, ex.: INEMA_CODEX_EXECUTOR; nunca o nome do modelo}}</code></td></tr>
+<tr><td>{{TROCAR: outra etapa}}</td><td>{{TROCAR: ⚙️ Programa}}</td><td>{{TROCAR: nada}}</td><td>{{TROCAR: não usa modelo}}</td></tr>
+</table>
+<p class="sub">{{TROCAR: em que arquivo fica cada variável citada}}</p>
+</div></section>
+'''.replace("<!- - SEM-IA: motivo - ->", "SEM-IA: motivo").replace(" (sem os espaços)", "")
 META = re.compile(r"\s*<!--meta\s*(\{.*?\})\s*-->\s*", re.S)
 
 
@@ -155,6 +180,9 @@ def esqueleto(repo):
     txt = txt.replace("confere-link", repo)
     # o guia_videos.py só reconhece esta forma exata da abertura (o BeautifulSoup escreve data-gv-secao="" hidden="")
     txt = re.sub(r'<section (?=[^>]*id="video")[^>]*>', '<section id="video" data-gv-secao hidden>', txt)
+    if txt.count('<section id="precisa">') != 1:
+        sai("o modelo mudou: não achei a seção #precisa para pôr o #custos antes dela")
+    txt = txt.replace('<section id="precisa">', CUSTOS + '\n<section id="precisa">')
     # o cartão "Onde baixar?" e "É técnico?" já saem com os links certos
     txt = re.sub(r"(<h3>Onde baixar\?</h3>\s*<p[^>]*>).*?</p>", rf'\1{{{{TROCAR: se há instalador ou não}}}} O repositório é <a href="@@REPO@@" target="_blank" rel="noopener">github.com/inematds/{repo}</a>.</p>', txt, flags=re.S)
     txt = re.sub(r"(<h3>É técnico\?</h3>\s*<p[^>]*>).*?</p>", r'\1Os comandos e os arquivos estão no <a href="@@README@@" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="@@PLAYBOOK@@" target="_blank" rel="noopener">playbook</a>.</p>', txt, flags=re.S)
@@ -182,6 +210,7 @@ def le_corpo(arq):
 
 def monta(repo, raiz, out, lang, forcar):
     meta, corpo, css_cenas = le_corpo(out / f"corpo.{lang}.html")
+    corpo = re.sub(r"<!-- Projeto sem IA e sem API:.*?-->\n?", "", corpo, flags=re.S)   # instrução do esqueleto, não vai para a página
     _, css, js = do_modelo()
     js = js.replace("confere-link-theme", repo + "-theme")
     pt, f = lang == "pt", FIXO[lang]

@@ -32,6 +32,10 @@ A "nav antiga" que este arquivo substitui é a lista de itens de seção do topo
    pedido com botão de copiar (confere: pratica); perguntas em `<details>` (confere: faq); fecho com pergunta de
    verdade + "grátis no inema.club" (confere: fecho); rótulo grande (`kicker`) nas seções (confere: rotulos).
 
+8. **O QUE GASTA IA (`#custos`, D40, 22/12/2026)**, entre `#importantes` e `#precisa`: tabela por etapa com a variável que
+   escolhe o modelo, nunca o nome do modelo. Projeto sem IA e sem API: no lugar da seção, `<!-- SEM-IA: motivo -->`.
+   (confere: custos)
+
 **Guia novo começa pelo comando**, não por cópia à mão:
 `python3 ~/.claude/skills/projetos-landing-guia/assets/novo-guia.py <repo>` cria o corpo com todas as peças e um
 `{{TROCAR: …}}` em cada texto; `--monta` gera o PT; `--idiomas` traduz e monta os três.
