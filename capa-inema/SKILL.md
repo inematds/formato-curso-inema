@@ -50,11 +50,10 @@ node <skill>/assets/gerar-capa.cjs --repo <caminho-do-repo> \
 - **`--layout`** — `split` (default) ou `fb`.
 - **`--cena`** — sobrescreve a descrição visual mandada pro gerador (por padrão vem de um
   mapa por categoria; temas desconhecidos usam o próprio título como assunto).
-- **`--gerador`** — de onde sai a ARTE. `flux` (**default**) = inemaimg local (flux2-klein,
-  comportamento historico — vale pras capas de curso e pro lote); `auto` = **Codex CLI
-  (`image_gen`)** e cai pro flux se o Codex falhar; `codex` = só Codex (falha dura).
-  A skill **`projetos-landing-guia` passa `--gerador auto`** desde 2026-09-21, a pedido do
-  usuário: a capa/hero do guia de PROJETO sai do Codex, flux só no fallback.
+- **`--gerador`** — de onde sai a ARTE. `auto` (**default** desde 22/12/2026) = **Codex CLI
+  (`image_gen`)** e, se ele falhar, a reserva escolhida no painel (`INEMA_IMAGEM_RESERVA`);
+  sem reserva, **para com erro: avise o Nei**. `codex` = só Codex (falha dura). `flux` = inemaimg
+  local (flux2-klein), só quando ele pedir. Vale também para capa de curso e para o lote.
 - **`--save-raw <caminho>`** — também grava a imagem-base **sem texto** (a mesma usada na
   capa) nesse caminho. Use pra reaproveitar a mesma imagem como hero da página de guia
   (`guia/assets/hero.png`) sem gerar uma segunda vez — mantém a identidade visual
@@ -67,8 +66,8 @@ node <skill>/assets/gerar-capa.cjs --repo <caminho-do-repo> \
    `codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox` (o bwrap
    do Codex não funciona neste host). Custo: uma geração de imagem na conta OpenAI do Codex.
 2. **inemaimg no ar** — servidor de imagem local em `http://localhost:8000` (flux2-klein).
-   Confirme com `curl -s localhost:8000/health`. Configurável via env `IMG_API`. É o
-   **default** da engine e também o fallback do caminho Codex.
+   Confirme com `curl -s localhost:8000/health`. Configurável via env `IMG_API`. Só é usado
+   com `--gerador flux`.
 3. **Playwright/chromium** — a engine tenta `node_modules` local e depois o do
    `~/projetos/timesmkt3`. Se faltar: `npm i -D playwright && npx playwright install chromium`.
 

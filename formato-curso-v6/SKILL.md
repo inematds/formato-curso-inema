@@ -5,7 +5,7 @@ description: >-
   curso INEMA v6 para INICIANTE 30+ — página única (trilha + aulas curtas de ~15 min, sem teto de aulas, agrupáveis em módulos),
   tema papel por padrão, uma coluna, visual colado ao texto: tela de chat simulada com o pedido
   e a resposta reais, antes/depois com resultado real, passo a passo sobre a tela, cena ilustrada
-  (flux2-klein, sem texto na imagem) e "cola da aula". Barra com 3 botões, sem modal, progresso
+  (Codex image_gen, sem texto na imagem) e "cola da aula". Barra com 3 botões, sem modal, progresso
   automático, prática sem terminal (exceto perfil técnico: jargão ensinado com .gterm + glossário, visual de terminal),
   material complementar opcional sem teto, "Em 1 minuto", "Se travou aqui, é normal". Portão = rubrica
   de 10 critérios medida por script (auditar-curso.cjs) + leitor simulado. Use quando o usuário
@@ -49,8 +49,8 @@ Montar: `python3 ~/.claude/skills/formato-curso-v6/scripts/montar-curso.py <curs
 Auditar: `node ~/.claude/skills/formato-curso-v6/scripts/auditar-curso.cjs <curso>/curso.html`.
 Testar o motor: `node ~/.claude/skills/formato-curso-v6/scripts/testar-motor.cjs <curso>/curso.html`.
 Gerar cena: `python3 ~/.claude/skills/formato-curso-v6/scripts/gerar-cena.py <curso>/assets/img/aula-N.webp "<cena>"`
-— **padrão = Codex image_gen (imagem 2.5 da conta OpenAI)**; sem crédito ou com erro, cai sozinho no inemaimg
-com o modelo padrão (flux2-klein). `--gerador flux --seed N` força o local. Olhe cada imagem antes de aceitar.
+— **padrão = Codex image_gen**; sem crédito ou com erro, usa a reserva escolhida no painel e, sem reserva, **para: avise o Nei**.
+`--gerador flux --seed N` usa o local, só quando ele pedir. Olhe cada imagem antes de aceitar.
 **Opcionais do `curso.json` (6.2):** `"modulos"` (agrupa a trilha), `"perfil": "tecnico"` + `"termos"` (curso que ensina
 terminal/Git/servidor: jargão permitido desde que definido com `.gterm` em cada aula, glossário gerado — ver
 `CONTEUDO-INICIANTE.md` §2b), `"glossario": true` (glossário sem perfil técnico). Sem teto de número de aulas.

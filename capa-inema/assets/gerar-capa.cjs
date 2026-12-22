@@ -1,24 +1,24 @@
 #!/usr/bin/env node
 /* gerar-capa.cjs — capa INEMA 1280x720 pra um repo de curso/projeto.
  * Dois layouts: split (default) e fb (full-bleed). A ARTE vem do gerador de
- * imagem do Codex CLI (image_gen) por padrão desde 2026-09-21; o inemaimg local
- * (flux2-klein) só entra como FALLBACK se o Codex falhar. Título/marca são
- * renderizados por cima via Playwright.
+ * imagem do Codex CLI (image_gen); se ele falhar, entra a RESERVA escolhida no
+ * painel (INEMA_IMAGEM_RESERVA, pelo inema-imagem) e, sem reserva, o script para
+ * com erro (22/12/2026). Título/marca são renderizados por cima via Playwright.
  *
  * Uso:
  *   node gerar-capa.cjs --repo <caminho> [--title "..."] [--cat "..."] \
  *        [--layout split|fb] [--cena "descrição visual"] [--catalog <catalog.json>]
  *        [--raw-in <arte.png>] [--gerador auto|codex|flux]
  *
- * --gerador: auto (default) = Codex e cai pro flux se falhar; codex = só Codex
- * (falha dura); flux = só o inemaimg local (comportamento antigo).
+ * --gerador: auto (default) = Codex e, se falhar, a reserva do painel; codex = só
+ * Codex (falha dura); flux = só o inemaimg local, quando a pessoa pedir.
  *
  * Resolução de título/categoria: --title/--cat vencem; senão tenta catalog.json
  * pelo slug (basename do repo); senão lê <title>/<h1> do index.html do repo.
  * Saída: <repo>/capa/capa.png
  *
  * Requer: codex CLI (arte) e Playwright/chromium; inemaimg no ar
- * (IMG_API, default http://localhost:8000/generate) só pro fallback. Playwright (tenta node_modules local, depois o do timesmkt3). */
+ * (IMG_API, default http://localhost:8000/generate) só com --gerador flux. Playwright (tenta node_modules local, depois o do timesmkt3). */
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
@@ -126,10 +126,26 @@ async function gerarImagem(cena, seed, w, h) {
   return (await r.json()).image; // base64 PNG
 }
 
-// ── arte via Codex CLI (image_gen) — DEFAULT desde 2026-09-21 ───────────────
-// O usuário pediu que a arte da capa/hero do guia saia do gerador de imagem do
-// Codex (a mesma via já usada pelo gerar-banner.sh do projetos-landing-guia), e
-// que o flux2-klein local só entre quando o Codex falhar.
+// ── reserva escolhida no painel (INEMA_IMAGEM_RESERVA) ──────────────────────
+// Desde 22/12/2026 nada cai sozinho no gerador local: ou há reserva escolhida, ou para.
+function gerarImagemReserva(cena, w, h) {
+  const { spawnSync } = require('child_process');
+  const cmd = process.env.INEMA_IMAGEM_CMD || path.join(os.homedir(), 'projetos/wifi/scripts/inema-imagem');
+  if (!fs.existsSync(cmd)) throw new Error('sem reserva de imagem nesta máquina');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'capa-reserva-'));
+  const png = path.join(dir, 'arte.png');
+  const r = spawnSync(cmd, ['-o', png, '--formato', w >= h ? '16x9' : '9x16'],
+    { input: `${cena}. Fotografia realista, sujeito nítido, fundo suavemente desfocado.`, encoding:'utf8', timeout: 2400000 });
+  const ok = r.status === 0 && fs.existsSync(png);
+  const b64 = ok ? fs.readFileSync(png).toString('base64') : null;
+  fs.rmSync(dir, { recursive:true, force:true });
+  if (!ok) throw new Error(((r.stderr || r.stdout || '').trim() || 'a reserva não gerou imagem').slice(-200));
+  return { b64, quem: (r.stdout.match(/reserva (\S+)/) || [,'painel'])[1] };
+}
+
+// ── arte via Codex CLI (image_gen) — DEFAULT ────────────────────────────────
+// O usuário pediu que a arte da capa/hero saia do gerador de imagem do Codex (a
+// mesma via já usada pelo gerar-banner.sh do projetos-landing-guia).
 // Detalhes:
 // - --dangerously-bypass-approvals-and-sandbox: o bwrap do Codex não roda neste
 //   host (AppArmor restringe user namespaces) e a gravação do PNG falha mesmo
@@ -138,7 +154,7 @@ async function gerarImagem(cena, seed, w, h) {
 //   problema: htmlSplit e htmlFB usam object-fit:cover, então o corte é
 //   inofensivo. Só pedimos a ORIENTAÇÃO certa (paisagem).
 // - Sem seed: o image_gen não expõe seed. Capa do mesmo repo não é mais
-//   reprodutível byte a byte pelo caminho Codex (é pelo fallback flux).
+//   reprodutível byte a byte pelo caminho Codex (é com --gerador flux).
 function gerarImagemCodex(cena, w, h) {
   const { spawnSync } = require('child_process');
   const which = spawnSync('bash', ['-c', 'command -v codex'], { encoding:'utf8' });
@@ -235,11 +251,10 @@ async function main(){
   // camada de texto INEMA por cima. Sem a flag nada muda: gera no inemaimg.
   const rawIn = args['raw-in'] && args['raw-in'] !== true ? path.resolve(String(args['raw-in'])) : null;
   if (rawIn && !fs.existsSync(rawIn)) { console.error('--raw-in nao existe:', rawIn); process.exit(2); }
-  // Ordem da arte com --gerador auto: --raw-in > Codex (image_gen) > flux2-klein (fallback).
-  // Default = flux (comportamento historico), porque esta engine tambem faz as capas de
-  // CURSO em lote e cada chamada ao Codex custa uma geracao na conta OpenAI. Quem quer o
-  // Codex pede: a skill projetos-landing-guia passa --gerador auto desde 2026-09-21.
-  const gerador = (args.gerador && args.gerador !== true) ? String(args.gerador) : 'flux';
+  // Ordem da arte com --gerador auto (default): --raw-in > Codex (image_gen) > reserva do painel > para.
+  // O default era flux até 22/12/2026; imagem do INEMA sai do Codex desde 12/11/2026, e o local só a pedido.
+  const gerador = (args.gerador && args.gerador !== true) ? String(args.gerador) : 'auto';
+  if (!['auto','codex','flux'].includes(gerador)) { console.error('--gerador: use auto, codex ou flux'); process.exit(2); }
   let b64, fonte;
   if (rawIn) { b64 = fs.readFileSync(rawIn).toString('base64'); fonte = `raw-in (${rawIn})`; }
   else if (gerador === 'flux') { b64 = await gerarImagem(cena, seed, iw, ih); fonte = 'flux2-klein'; }
@@ -247,8 +262,12 @@ async function main(){
     try { b64 = gerarImagemCodex(cena, iw, ih); fonte = 'codex/image_gen'; }
     catch (e) {
       if (gerador === 'codex') { console.error('[capa] codex falhou:', e.message); process.exit(1); }
-      console.warn(`[capa] codex falhou (${e.message}) — fallback pro flux2-klein local`);
-      b64 = await gerarImagem(cena, seed, iw, ih); fonte = 'flux2-klein (fallback)';
+      console.warn(`[capa] codex falhou (${e.message}); vejo a reserva escolhida no painel`);
+      try { const r = gerarImagemReserva(cena, iw, ih); b64 = r.b64; fonte = `reserva ${r.quem}`; }
+      catch (e2) {
+        console.error(`[capa] sem imagem: ${e2.message}. Pare e avise; o gerador local só entra com --gerador flux, a pedido.`);
+        process.exit(1);
+      }
     }
   }
   console.log(`[capa] arte: ${fonte}`);

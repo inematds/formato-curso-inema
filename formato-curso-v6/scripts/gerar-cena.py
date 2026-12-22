@@ -4,10 +4,10 @@
 Uso:
   python3 gerar-cena.py <saida.webp> "<descrição da cena>" [--gerador auto|codex|flux] [--seed 7] [--estilo editorial]
 
-Gerador (desde 2026-09-24, pedido do usuário):
-  auto  (padrão) = Codex CLI image_gen (imagem 2.5 da conta OpenAI); se falhar (sem crédito, erro, timeout)
-                   cai no inemaimg local com o modelo padrão (flux2-klein).
-  codex = só Codex (falha se não gerar).   flux = só inemaimg local (usa --seed, reprodutível).
+Gerador (22/12/2026):
+  auto  (padrão) = Codex CLI image_gen; se falhar (sem crédito, erro, timeout), a reserva escolhida no painel
+                   (INEMA_IMAGEM_RESERVA, pelo inema-imagem). Sem reserva, para com erro: pare e avise.
+  codex = só Codex (falha se não gerar).   flux = só inemaimg local, a pedido (usa --seed, reprodutível).
 
 Regras v6 (V6-DESIGN.md §3.4): pessoa real da profissão-alvo na situação do exemplo, NENHUM texto legível na
 imagem (o PT/EN/ES traduz só o HTML), sem robô/cérebro-circuito/aperto de mão com robô, 16:9, WebP <= 150 KB.
@@ -46,6 +46,20 @@ def via_codex(cena, estilo):
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
+def via_reserva(cena, estilo):
+    """A reserva ESCOLHIDA no painel; nada cai sozinho no gerador local."""
+    cmd = os.environ.get("INEMA_IMAGEM_CMD") or os.path.expanduser("~/projetos/wifi/scripts/inema-imagem")
+    if not os.path.exists(cmd):
+        raise RuntimeError("sem reserva de imagem nesta máquina")
+    with tempfile.TemporaryDirectory(prefix="cena-reserva-") as d:
+        png = os.path.join(d, "arte.png")
+        r = subprocess.run([cmd, "-o", png, "--formato", "16x9"], input=f"{cena}. Estilo: {ESTILOS[estilo]}.",
+                           capture_output=True, text=True, timeout=2400)
+        if r.returncode or not os.path.exists(png):
+            raise RuntimeError((r.stderr or r.stdout or "a reserva não gerou imagem").strip()[-200:])
+        quem = r.stdout.strip().split("reserva ")[-1][:60]
+        return Image.open(png).convert("RGB"), f"reserva {quem}"
+
 def via_flux(cena, estilo, seed, url):
     body = json.dumps({"model": "flux2-klein", "prompt": f"{cena}. {ESTILOS[estilo]}, 16:9. {NEG}.",
                        "width": 1536, "height": 864, "steps": 4, "guidance_scale": 1.0, "seed": seed}).encode()
@@ -73,9 +87,13 @@ def main():
         except Exception as e:
             if a.gerador == "codex":
                 sys.exit(f"codex falhou: {e}")
-            print(f"[cena] codex falhou ({str(e)[:160]}) — fallback inemaimg flux2-klein", file=sys.stderr)
+            print(f"[cena] codex falhou ({str(e)[:160]}); vejo a reserva escolhida no painel", file=sys.stderr)
+            try:
+                img, fonte = via_reserva(a.cena, a.estilo)
+            except Exception as e2:
+                sys.exit(f"[cena] sem imagem: {e2}. Pare e avise; o gerador local só entra com --gerador flux, a pedido.")
     if fonte is None:
-        img = via_flux(a.cena, a.estilo, a.seed, a.url); fonte = "flux2-klein" + (" (fallback)" if a.gerador == "auto" else "")
+        img = via_flux(a.cena, a.estilo, a.seed, a.url); fonte = "flux2-klein"
     img = cover_16x9(img)
     for q in (82, 76, 70, 64, 58, 50):
         buf = io.BytesIO(); img.save(buf, "WEBP", quality=q, method=6)
