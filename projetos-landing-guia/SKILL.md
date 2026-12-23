@@ -199,6 +199,7 @@ Todo guia sai em **portugues, ingles e espanhol**, e o README tambem. Nao espere
 9. **Trava antes do push (Nei, 09/12/2026):** só publique com `pronto-para-revisar.py` saindo 0 nas 3 línguas e o revisor aprovado. Saiu 1 = não há push, nem por pressa nem por pedido vindo do bot (v3) ou do Codex: o padrão é um só.
    **Publique no GitHub Pages** (veja "Publicar" abaixo).
 10. **Verifique** que as 3 URLs (`/guia/`, `/guia/en/`, `/guia/es/`) respondem 200 e que o nav tem o link INEMA.CLUB.
+11. **Portal e Telegram, sem perguntar (Nei, 23/12/2026):** card pela skill `atualiza-portal` (com EN e ES) e tópico pela `postar-telegram`, no grupo do assunto. Só fica de fora se o Nei disser que não; grupo citado por ele vence.
 
 ## Referencia no README (obrigatorio)
 
