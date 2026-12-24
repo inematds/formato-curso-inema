@@ -40,6 +40,9 @@ A "nav antiga" que este arquivo substitui é a lista de itens de seção do topo
    no kit`), nos 3 idiomas: um item por peça que a pessoa recebe, com o nome e para que serve. Só o que está no repo.
    Projeto só de leitura, sem kit: `<!-- SEM-KIT: motivo -->` no lugar da seção. (confere: kit)
 
+   **O PROPÓSITO TEM NOME (D42, 23/12/2026):** o rótulo do `#resumo` é "Para que serve este kit" (projeto só de leitura:
+   "Para que serve este guia"), e a lista do `#kit` abre com "Este kit serve para…", no guia e nos READMEs. (confere: proposito)
+
 9. **EN e ES IGUAIS AO PT (22/12/2026)** no que não se traduz: nome e link do projeto, opções e scripts dos comandos; o
    README e o PLAYBOOK levam à versão do idioma da página. A resposta do kit aparece como ele responde de verdade, com o
    aviso de que é em português. (confere: idiomas)
@@ -76,7 +79,7 @@ Lendo só o topo, a pessoa sabe: o que é, se é para ela, o que ganha, o que fa
      ("Ver os vídeos"), e 3 fatos curtos com ✓ (grátis/sem programar; o que precisa; um número medido);
    - direita embaixo: **`hero.jpg`** (foto sem texto), com o topo alinhado aos botões.
    - celular: título → resumo → botões → fatos → banner → foto (o texto vem antes das imagens).
-2. **EM UMA FRASE** (`#resumo`): ~60 palavras que explicam o projeto — o desejo em negrito, o que o kit traz,
+2. **PARA QUE SERVE ESTE KIT** (`#resumo`; antes da D42, "Em uma frase"): ~60 palavras que explicam o projeto — o desejo em negrito, o que o kit traz,
    as partes que o definem numa lista curta (uma linha cada), a condição de uso ("o computador fica ligado;
    quem sai é você").
 3. **PARA QUEM** (`#quem`): "É para você se…" — 2 a 4 cartões com foto (um por público real) (regra das imagens de perfil), 2–3 linhas
@@ -105,7 +108,7 @@ Lendo só o topo, a pessoa sabe: o que é, se é para ela, o que ganha, o que fa
 
 ## Regras de forma
 
-- **Cada seção abre com um rótulo grande** (Sora 800, caixa alta, amarelo, traço embaixo): EM UMA FRASE,
+- **Cada seção abre com um rótulo grande** (Sora 800, caixa alta, amarelo, traço embaixo): PARA QUE SERVE ESTE KIT,
   PARA QUEM, COMO FUNCIONA, OS 3 JEITOS, QUESTÕES IMPORTANTES, ANTES DE INSTALAR, NA PRÁTICA, VÍDEOS, MEDIDO,
   PERGUNTAS — e o `h2` com a frase logo abaixo. Dividir bem as partes.
 - **Imagens padrão do projeto nunca saem:** `banner.jpg` e `hero.jpg` no topo, `banner-grade.jpg` em Como

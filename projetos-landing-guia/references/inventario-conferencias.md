@@ -16,6 +16,7 @@ humano/revisor pelo print lado a lado com o modelo (runbook do revisor, item 4a)
 | Hero com banner (.f2) e foto (.f1); banner no topo, nunca `align-self:center` | script |
 | Ordem resumo → quem → passos → … → importantes → precisa → comecar → perguntas | script |
 | `#kit` (O que vem no kit) entre precisa e comecar, com pelo menos 3 itens, e a mesma lista nos 3 READMEs | script (23/12, chave kit) |
+| `#resumo` com o rótulo "Para que serve…" e `#kit` abrindo com o propósito | script (23/12, chave proposito) |
 | `banner-grade` no topo de `#passos`; banner com texto, um por idioma | script |
 | `#video` com embed ou a marca D21 | script |
 | 3 hreflang; EN/ES existem; links respondem; nada de `{{…}}`; aspa aberta | script |

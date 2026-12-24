@@ -98,7 +98,7 @@ KIT = '''<!-- Projeto só de leitura, sem kit: apague esta seção e deixe só o
 <section id="kit"><div class="wrap">
 <p class="kicker">O que vem no kit</p>
 <h2>Tudo o que você recebe, em uma lista</h2>
-<p class="sub">{{TROCAR: é grátis? onde fica? quem usa as peças, a pessoa ou a IA dela?}}</p>
+<p class="sub">Este kit serve para {{TROCAR: o propósito, o ganho em "você"}}. Para isso, você recebe tudo o que está na lista abaixo. {{TROCAR: é grátis? onde fica? quem usa as peças?}}</p>
 <div class="duas">
 <div class="bloco"><h3>{{TROCAR: Um programa que faz N coisas}}</h3><ul class="lista sim">
 <li><div><strong>{{TROCAR: nome da peça que existe no repo}}</strong><span>{{TROCAR: para que serve, em uma linha}}</span></div></li>
@@ -200,6 +200,11 @@ def esqueleto(repo):
     if txt.count('<section id="precisa">') != 1:
         sai("o modelo mudou: não achei a seção #precisa para pôr o #custos antes dela")
     txt = txt.replace('<section id="precisa">', CUSTOS + '\n<section id="precisa">')
+    # D42 (Nei, 23/12/2026): o rótulo do resumo diz que ali está o propósito
+    if txt.count('<p class="kicker">Em uma frase</p>') == 1:
+        txt = txt.replace('<p class="kicker">Em uma frase</p>', '<p class="kicker">Para que serve este kit</p>')
+    elif 'class="kicker">Para que serve' not in txt:
+        sai("o modelo mudou: não achei o rótulo do #resumo")
     if txt.count('<section id="comecar">') != 1:
         sai("o modelo mudou: não achei a seção #comecar para pôr o #kit antes dela")
     txt = txt.replace('<section id="comecar">', KIT + '\n<section id="comecar">')

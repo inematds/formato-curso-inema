@@ -37,7 +37,7 @@ O ponto desta skill: o usuario tem um projeto (engine, CLI, ferramenta, repo) e 
 
 **Leia `references/padrao-guia-v2.md` antes de escrever qualquer guia.** Ele manda na ordem das secoes, no topo
 (nome forte + titulo de 3 batidas + resumo; banner ao lado do titulo, foto ao lado dos botoes; botao = "Copiar o
-pedido e comecar"), nos rotulos grandes por secao (EM UMA FRASE, PARA QUEM, COMO FUNCIONA, OS N JEITOS, QUESTOES
+pedido e comecar"), nos rotulos grandes por secao (PARA QUE SERVE ESTE KIT, PARA QUEM, COMO FUNCIONA, OS N JEITOS, QUESTOES
 IMPORTANTES, ANTES DE INSTALAR, NA PRATICA, VIDEOS, MEDIDO, PERGUNTAS), nas partes com animacao a esquerda + tabela
 no fim, e no que sai (O ganho, No seu dia, dia por horario). Quando conflitar com regra mais antiga (ordem de 17/11, itens de
 secao da nav, `#explicado`, `#dia`), **vale o padrao v2**. A marca do topo (INEMA.CLUB - PRO) e o tema nao mudaram. **Modelo vigente = UM so (Nei, 09/12/2026): `inematds/confere-link/guia/`** (PT, `en/`, `es/`), que passa
@@ -75,7 +75,7 @@ INEMACCBOT com outros sistemas completo, ou inemaccbot pronto com sistemas em um
 - **h1 = acao + nome do produto + o que vem dentro.** Ex.: marcao "inemaccbot / completo, num Docker" + manchete
   "Instale o bot com 6 sistemas de video. Tudo pronto num Docker. Numa VPS, pelo Codex." Nunca metafora no lugar do
   nome ("Fabrica numa caixa") nem so o beneficio ("Voce desliga o PC").
-- **"Em uma frase" = o que a pessoa cria/instala, onde e com o que**, em "voce": "Voce cria um Docker numa VPS com o
+- **"Para que serve este kit" (rotulo do `#resumo`, antes "Em uma frase") = o que a pessoa cria/instala, onde e com o que**, em "voce": "Voce cria um Docker numa VPS com o
   inemaccbot e os 6 sistemas de video ja instalados (lista), e tudo roda pelo Codex da sua assinatura, mesmo com o seu
   computador desligado." Nao comecar pelo desejo ("Voce quer que…").
 - **Lead** abre com "Este kit instala X junto com Y, dentro de Z", e so depois o beneficio.
@@ -118,6 +118,7 @@ texto numa secao `## O que é` logo depois do banner e do seletor de idioma.
   - **Lugar:** no guia, entre `#precisa` e `#comecar`; no README, `## O que vem no kit` (EN `## What's in the kit`, ES `## Qué incluye el kit`), depois de "Peça para a sua IA" e antes da parte técnica.
   - **Conteudo:** um item por peca que a pessoa recebe, nome + para que serve em uma linha de gente. Dois blocos: o que o programa faz e o que vem junto (ficha, playbook, exemplo, testes). No README pode ter o comando de cada peca; no guia nao.
   - **Levante no repo, nao de memoria:** so entra o que existe la hoje. Mudou o kit, atualize a lista no mesmo commit.
+  - **O proposito tem nome (D42, Nei, 23/12/2026: "tem no guia o q faz o kit ou seja qual o proposito"):** o rotulo do `#resumo` e "Para que serve este kit" (EN "What this toolkit is for", ES "Para qué sirve este kit"; so de leitura: "…este guia"), e a lista abre com "Este kit serve para [o ganho]. Para isso, voce recebe…", no guia e nos READMEs.
   - Nao substitui o `#resumo`, que diz o que o projeto faz. Projeto so de leitura: `<!-- SEM-KIT: motivo -->`.
   - Molde: `~/projetos/plano-b-da-ia/guia/index.html`, secao `#kit`. Guia publicado antes de 23/12 so ganha quando for mexido.
 - **O nome tem que dizer o ganho.** Metafora ou jargao no nome do projeto/kit ("fora do volante", "tres trocas", "saida 2") deixa tudo sem clareza; o nome diz o que a pessoa ganha ("IA sem estrago"). Se o nome nao diz, proponha outro ao Nei antes de publicar.
