@@ -48,3 +48,4 @@ humano/revisor pelo print lado a lado com o modelo (runbook do revisor, item 4a)
 | 16 | Sem rolagem horizontal em 360/390 px | — | **revisor** (precisa navegador) |
 | 17 | Fonte oficial com logo; seção `#base` quando há fonte de peso | — | **revisor** (depende do projeto) |
 | 18 | Link "Construir do zero (playbook)" quando há `PLAYBOOK.md` | — | **script** só se o repo tiver `PLAYBOOK.md` |
+| 19 | Seção "Quanto custa" no guia e `## Quanto custa` nos 3 READMEs (D43, 24/12/2026) | **script** (`preco`) | **script** |

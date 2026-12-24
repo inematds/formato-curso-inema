@@ -114,6 +114,12 @@ texto numa secao `## O que é` logo depois do banner e do seletor de idioma.
   - **Mostra a variavel** (`INEMA_CODEX_EXECUTOR`, a etapa do `ia.yaml`), **nunca o nome ou a versao do modelo.** Embaixo, diga em que arquivo cada nome fica. Nunca o valor de uma chave.
   - **Levante no codigo, nao no README:** procure as chamadas de IA e de API nos scripts e confira de onde cada uma le o modelo. Chamada sem variavel: escreva "fixo no codigo".
   - **Celular:** tabela empilhada (CSS `#custos` do modelo), sem arrastar para ver a variavel. Molde: `~/projetos/r7ex/guia/index.html`, secao `#custos`.
+- **"Quanto custa" em todo guia E nos 3 READMEs (D43, Nei, 24/12/2026: "veja se todos tem quanto custa e coloca" / "sim").** O mapa `#custos` passa a se chamar "Quanto custa" (EN "How much it costs", ES "Cuánto cuesta").
+  - **Abre com a resposta:** o que e gratis, o que a pessoa paga ou precisa ja ter (assinatura, servidor, peca) e se ha cobranca por uso. Depois vem o mapa da D40.
+  - **Projeto sem IA e sem API:** mesma secao com `id="quanto-custa"`, so a resposta e o que a pessoa usa, sem tabela, e o comentario `<!-- SEM-IA: motivo -->` antes dela.
+  - **Preco em numero** so com fonte e data; sem isso, "confira o preco no site oficial". Nunca inventar nem estimar.
+  - **README:** `## Quanto custa` / `## How much it costs` / `## Cuánto cuesta`, com a mesma resposta, antes de "O que vem no kit".
+  - Molde: `~/projetos/anthropic-89/guia/index.html`, secao `#custos`.
 - **Lista "O que vem no kit" (`#kit`) em todo guia E nos 3 READMEs (D41, Nei, 23/12/2026: "no guia tem uma sessao clara sobre o q tem no kit tipo uma lista" / "sim, inclui a seção no guia e nos READMEs de todos guias, a partir de agora").**
   - **Lugar:** no guia, entre `#precisa` e `#comecar`; no README, `## O que vem no kit` (EN `## What's in the kit`, ES `## Qué incluye el kit`), depois de "Peça para a sua IA" e antes da parte técnica.
   - **Conteudo:** um item por peca que a pessoa recebe, nome + para que serve em uma linha de gente. Dois blocos: o que o programa faz e o que vem junto (ficha, playbook, exemplo, testes). No README pode ter o comando de cada peca; no guia nao.

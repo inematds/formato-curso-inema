@@ -32,9 +32,11 @@ A "nav antiga" que este arquivo substitui é a lista de itens de seção do topo
    pedido com botão de copiar (confere: pratica); perguntas em `<details>` (confere: faq); fecho com pergunta de
    verdade + "grátis no inema.club" (confere: fecho); rótulo grande (`kicker`) nas seções (confere: rotulos).
 
-8. **O QUE GASTA IA (`#custos`, D40, 22/12/2026)**, entre `#importantes` e `#precisa`: tabela por etapa com a variável que
-   escolhe o modelo, nunca o nome do modelo. Projeto sem IA e sem API: no lugar da seção, `<!-- SEM-IA: motivo -->`.
+8. **QUANTO CUSTA (`#custos`, D40, 22/12/2026; o nome é da D43)**, entre `#importantes` e `#precisa`: tabela por etapa com a variável que
+   escolhe o modelo, nunca o nome do modelo. Projeto sem IA e sem API: `#quanto-custa`, sem tabela, com `<!-- SEM-IA: motivo -->`.
    (confere: custos)
+   **A RESPOSTA VEM PRIMEIRO (D43, 24/12/2026):** a seção se chama "Quanto custa" e abre dizendo o que é grátis e o que a
+   pessoa paga ou precisa já ter; a mesma resposta vai em `## Quanto custa` nos 3 READMEs. (confere: preco)
 
    **O QUE VEM NO KIT (`#kit`, D41, 23/12/2026)**, entre `#precisa` e `#comecar`, e a mesma lista no README (`## O que vem
    no kit`), nos 3 idiomas: um item por peça que a pessoa recebe, com o nome e para que serve. Só o que está no repo.
@@ -94,7 +96,7 @@ Lendo só o topo, a pessoa sabe: o que é, se é para ela, o que ganha, o que fa
 6. **QUESTÕES IMPORTANTES** (`#importantes`): as dúvidas que travam a decisão, **numeradas** (1, 2…) dentro de
    uma seção só, cada uma com imagem, os blocos de resposta e a analogia (ex.: "E se o trabalho nunca voltar?",
    "Como a IA nova sabe o que já foi feito?").
-   Depois dela, em projeto que usa IA ou API: **O QUE GASTA IA** (`#custos`, D40, 22/12/2026), com 3 cartões e a tabela
+   Depois dela: **QUANTO CUSTA** (`#custos`, D40 e D43; sem IA, `#quanto-custa`), que abre com a resposta de preço e, em projeto que usa IA ou API, segue com 3 cartões e a tabela
    por etapa que mostra a variável, nunca o modelo. Regras no `SKILL.md`; molde em `r7ex/guia`.
 7. **ANTES DE INSTALAR** (`#precisa`): "Você precisa de" × "O kit não promete".
    Depois dela: **O QUE VEM NO KIT** (`#kit`, D41, 23/12/2026), a lista completa do que a pessoa recebe: o que o programa

@@ -75,11 +75,12 @@ JS_CENAS = '''/* Um loop rAF só, parado fora da tela; movimento reduzido = esta
 })();
 '''
 # D40 (Nei, 22/12/2026): mapa do que gasta IA. Mostra a variável que escolhe o modelo, nunca o modelo.
-CUSTOS = '''<!-- Projeto sem IA e sem API: apague esta seção inteira e deixe só o comentário <!- - SEM-IA: motivo - -> (sem os espaços) -->
+# D43 (Nei, 24/12/2026): a seção se chama "Quanto custa" e abre com a resposta de preço.
+CUSTOS = '''<!-- Projeto sem IA e sem API: troque o id por quanto-custa, tire a tabela e os cartões de IA e de API, e deixe antes da seção o comentário SEM-IA: motivo -->
 <section id="custos"><div class="wrap">
-<p class="kicker">O que gasta IA</p>
-<h2>Onde entra IA, onde é só programa e onde tem API</h2>
-<p class="sub">{{TROCAR: usar o projeto gera cobrança de IA por chamada? A IA roda em qual assinatura?}}</p>
+<p class="kicker">Quanto custa</p>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">{{TROCAR: o que é grátis, o que a pessoa paga ou precisa já ter (assinatura, servidor, peça) e se há cobrança por uso. Preço em número só com fonte e data}}</p>
 <div class="tres-c">
 <div class="bloco"><h3>🧠 IA por assinatura</h3><p class="mut">{{TROCAR: o que a IA faz aqui. Gasta a cota, o limite de uso que já vem no seu plano.}}</p></div>
 <div class="bloco"><h3>⚙️ Programa na sua máquina</h3><p class="mut">{{TROCAR: o que roda no computador, sem gastar cota}}</p></div>
@@ -92,7 +93,7 @@ CUSTOS = '''<!-- Projeto sem IA e sem API: apague esta seção inteira e deixe s
 </table>
 <p class="sub">{{TROCAR: em que arquivo fica cada variável citada}}</p>
 </div></section>
-'''.replace("<!- - SEM-IA: motivo - ->", "SEM-IA: motivo").replace(" (sem os espaços)", "")
+'''
 # D41 (Nei, 23/12/2026): a lista completa do que a pessoa recebe, no guia e nos READMEs.
 KIT = '''<!-- Projeto só de leitura, sem kit: apague esta seção e deixe só o comentário SEM-KIT: motivo -->
 <section id="kit"><div class="wrap">
