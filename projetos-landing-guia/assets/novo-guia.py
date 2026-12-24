@@ -93,6 +93,23 @@ CUSTOS = '''<!-- Projeto sem IA e sem API: apague esta seção inteira e deixe s
 <p class="sub">{{TROCAR: em que arquivo fica cada variável citada}}</p>
 </div></section>
 '''.replace("<!- - SEM-IA: motivo - ->", "SEM-IA: motivo").replace(" (sem os espaços)", "")
+# D41 (Nei, 23/12/2026): a lista completa do que a pessoa recebe, no guia e nos READMEs.
+KIT = '''<!-- Projeto só de leitura, sem kit: apague esta seção e deixe só o comentário SEM-KIT: motivo -->
+<section id="kit"><div class="wrap">
+<p class="kicker">O que vem no kit</p>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">{{TROCAR: é grátis? onde fica? quem usa as peças, a pessoa ou a IA dela?}}</p>
+<div class="duas">
+<div class="bloco"><h3>{{TROCAR: Um programa que faz N coisas}}</h3><ul class="lista sim">
+<li><div><strong>{{TROCAR: nome da peça que existe no repo}}</strong><span>{{TROCAR: para que serve, em uma linha}}</span></div></li>
+<li><div><strong>{{TROCAR: outra peça}}</strong><span>{{TROCAR: para que serve}}</span></div></li>
+</ul></div>
+<div class="bloco"><h3>E o que vem junto</h3><ul class="lista sim">
+<li><div><strong>{{TROCAR: playbook, ficha, exemplo, testes: só o que existe}}</strong><span>{{TROCAR: para que serve}}</span></div></li>
+</ul></div>
+</div>
+</div></section>
+'''
 META = re.compile(r"\s*<!--meta\s*(\{.*?\})\s*-->\s*", re.S)
 
 
@@ -183,6 +200,9 @@ def esqueleto(repo):
     if txt.count('<section id="precisa">') != 1:
         sai("o modelo mudou: não achei a seção #precisa para pôr o #custos antes dela")
     txt = txt.replace('<section id="precisa">', CUSTOS + '\n<section id="precisa">')
+    if txt.count('<section id="comecar">') != 1:
+        sai("o modelo mudou: não achei a seção #comecar para pôr o #kit antes dela")
+    txt = txt.replace('<section id="comecar">', KIT + '\n<section id="comecar">')
     # o cartão "Onde baixar?" e "É técnico?" já saem com os links certos
     txt = re.sub(r"(<h3>Onde baixar\?</h3>\s*<p[^>]*>).*?</p>", rf'\1{{{{TROCAR: se há instalador ou não}}}} O repositório é <a href="@@REPO@@" target="_blank" rel="noopener">github.com/inematds/{repo}</a>.</p>', txt, flags=re.S)
     txt = re.sub(r"(<h3>É técnico\?</h3>\s*<p[^>]*>).*?</p>", r'\1Os comandos e os arquivos estão no <a href="@@README@@" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="@@PLAYBOOK@@" target="_blank" rel="noopener">playbook</a>.</p>', txt, flags=re.S)
@@ -211,6 +231,7 @@ def le_corpo(arq):
 def monta(repo, raiz, out, lang, forcar):
     meta, corpo, css_cenas = le_corpo(out / f"corpo.{lang}.html")
     corpo = re.sub(r"<!-- Projeto sem IA e sem API:.*?-->\n?", "", corpo, flags=re.S)   # instrução do esqueleto, não vai para a página
+    corpo = re.sub(r"<!-- Projeto só de leitura, sem kit:.*?-->\n?", "", corpo, flags=re.S)
     _, css, js = do_modelo()
     js = js.replace("confere-link-theme", repo + "-theme")
     pt, f = lang == "pt", FIXO[lang]

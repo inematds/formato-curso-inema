@@ -36,6 +36,10 @@ A "nav antiga" que este arquivo substitui é a lista de itens de seção do topo
    escolhe o modelo, nunca o nome do modelo. Projeto sem IA e sem API: no lugar da seção, `<!-- SEM-IA: motivo -->`.
    (confere: custos)
 
+   **O QUE VEM NO KIT (`#kit`, D41, 23/12/2026)**, entre `#precisa` e `#comecar`, e a mesma lista no README (`## O que vem
+   no kit`), nos 3 idiomas: um item por peça que a pessoa recebe, com o nome e para que serve. Só o que está no repo.
+   Projeto só de leitura, sem kit: `<!-- SEM-KIT: motivo -->` no lugar da seção. (confere: kit)
+
 9. **EN e ES IGUAIS AO PT (22/12/2026)** no que não se traduz: nome e link do projeto, opções e scripts dos comandos; o
    README e o PLAYBOOK levam à versão do idioma da página. A resposta do kit aparece como ele responde de verdade, com o
    aviso de que é em português. (confere: idiomas)
@@ -90,6 +94,8 @@ Lendo só o topo, a pessoa sabe: o que é, se é para ela, o que ganha, o que fa
    Depois dela, em projeto que usa IA ou API: **O QUE GASTA IA** (`#custos`, D40, 22/12/2026), com 3 cartões e a tabela
    por etapa que mostra a variável, nunca o modelo. Regras no `SKILL.md`; molde em `r7ex/guia`.
 7. **ANTES DE INSTALAR** (`#precisa`): "Você precisa de" × "O kit não promete".
+   Depois dela: **O QUE VEM NO KIT** (`#kit`, D41, 23/12/2026), a lista completa do que a pessoa recebe: o que o programa
+   faz e o que vem junto (ficha, playbook, exemplo, testes). Molde em `plano-b-da-ia/guia`.
 8. **NA PRÁTICA** (`#comecar`): os passos curtos que a pessoa faz (2 a 4) + o **pedido para copiar** (botão Copiar) + 3 cartões:
    "Quer só entender, sem instalar?", "Onde baixar?", "É técnico?" (→ README).
 9. **VÍDEOS** (`#video`): só as marcas `<!-- VIDEOS:INICIO -->`/`<!-- VIDEOS:FIM -->`; o `~/projetos/guia-videos` gera as capas com play (o vídeo toca na página ao clicar) em 5 grupos: explicativo, funcionando, o que produz, Shorts e veja também (D37, 15/12/2026).
