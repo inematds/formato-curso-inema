@@ -49,6 +49,14 @@ A "nav antiga" que este arquivo substitui é a lista de itens de seção do topo
    README e o PLAYBOOK levam à versão do idioma da página. A resposta do kit aparece como ele responde de verdade, com o
    aviso de que é em português. (confere: idiomas)
 
+10. **O QUE TINHA VALOR NA ORIGEM NÃO SOME (D44, 25/12/2026).** Guia feito de uma fonte (refazvideo, vídeo, artigo) tem o mapa
+   `~/projetos/output/<repo>-guia/ORIGEM.json`, escrito ANTES do foco: cada parte da fonte, o tempo que ela ocupa, onde entrou
+   (`destino` = id no guia, `prova` = nomes e números que aparecem lá, nos 3 idiomas). Comparação de 3 ou mais itens na origem
+   = tabela à vista no guia (`compara`). Parte só sai se for falsa, repetida ou proibida, com o motivo; com 10% ou mais da
+   fonte, só com o sim do Nei. "Outro projeto cobre" → resumo com link. "Número duvidoso" → conferir, corrigir ou escrever
+   "não confirmado". O mapa cita a fonte: nunca vai para o repo público. Formato: `wifi/scripts/cobertura_origem.py`.
+   (confere: origem)
+
 **Guia novo começa pelo comando**, não por cópia à mão:
 `python3 ~/.claude/skills/projetos-landing-guia/assets/novo-guia.py <repo>` cria o corpo com todas as peças e um
 `{{TROCAR: …}}` em cada texto; `--monta` gera o PT; `--idiomas` traduz e monta os três.
