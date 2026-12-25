@@ -1,5 +1,8 @@
 # Padrão de guia v2 (Nei, 27/11/2026: "gostei, agora documente o padrão da mudança"; "vale a partir de agora")
 
+**Este é o v2.0** (nome dado pelo Nei em 25/12/2026, quando nasceu o v2.1). Assunto com partes que pedem profundidade segue também o
+`padrao-guia-v2.1.md`. Página inteira guardada em `assets/modelos/v2.0/`. As regras de cor do v2.1 ("nunca sombrio") valem aqui também.
+
 Vale para todo guia novo e para todo guia que for mexido a partir de 27/11/2026. Quando conflitar com regra
 mais antiga do SKILL.md (ordem de 17/11, "O ganho", "No seu dia", nav antiga), **vale este arquivo**.
 
@@ -56,6 +59,10 @@ A "nav antiga" que este arquivo substitui é a lista de itens de seção do topo
    fonte, só com o sim do Nei. "Outro projeto cobre" → resumo com link. "Número duvidoso" → conferir, corrigir ou escrever
    "não confirmado". O mapa cita a fonte: nunca vai para o repo público. Formato: `wifi/scripts/cobertura_origem.py`.
    (confere: origem)
+
+11. **FORMATO 2.1 (25/12/2026).** Página com `<meta name="guia-formato" content="2.1">` segue o `padrao-guia-v2.1.md`: cada parte com
+   resposta, imagem, cor, desenho para mexer, Como fazer com título forte, pergunta, Mais fundo e Guarde isto; até 430 palavras à
+   vista por parte; Como fazer e Quanto custa em seção própria. Página sem o marcador é v2.0 e não muda. (confere: formato21)
 
 **Guia novo começa pelo comando**, não por cópia à mão:
 `python3 ~/.claude/skills/projetos-landing-guia/assets/novo-guia.py <repo>` cria o corpo com todas as peças e um

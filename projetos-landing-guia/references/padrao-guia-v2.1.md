@@ -1,0 +1,80 @@
+# Padrão de guia v2.1 (Nei, 25/12/2026)
+
+É o v2.0 (`padrao-guia-v2.md`) com as partes explicadas a fundo. **Tudo o que o v2.0 manda continua valendo**; aqui está só o que
+muda. Modelo: `inematds/ia-sem-dependencia` → `guia/`; cópia em `assets/modelos/v2.1/`.
+
+Pedido que deu origem: "um guia muito completo, fácil de ler e compreender, com visual incrível… o que falta é ter um conteúdo
+completo e fácil de absorver".
+
+## Quando usar
+
+- **v2.1:** o assunto tem de 2 a 6 partes, e em cada uma a pessoa precisa entender algo, fazer algo e saber se deu certo.
+- **v2.0:** ferramenta ou assunto que se explica numa leitura. É o que o `novo-guia.py` cria.
+- Na dúvida, v2.0. Guia publicado não muda de formato sem o Nei pedir.
+
+A página se declara no `<head>`: `<meta name="guia-formato" content="2.1">`. É isso que liga a conferência `formato21` da trava.
+
+## Ordem da página (a mesma do v2.0)
+
+resumo → quem → **passos (COMO FAZER)** → jeitos (as partes) → importantes → **custos (QUANTO CUSTA)** → precisa → kit → comecar →
+video → prova → perguntas → fecho.
+
+- **Como fazer e Quanto custa são seções próprias, com rótulo grande e h2, e estão no menu** (Nei, 25/12: "como fazer faltou um
+  título forte. quanto custa também faltou título forte, ou seja, seções separadas"). Vale o mesmo para "Antes de instalar", "O que
+  vem no kit" e "Pegue o kit". O que a pessoa procura pelo título nunca fica dentro de um bloco fechado.
+- `#quem` = "Por onde começar": um cartão por parte, com a frase que a pessoa diria, foto do elenco e link para a parte.
+- `#passos`: cada passo diz quem faz e o porquê, e termina com "Fazer agora", que abre a parte certa já no Como fazer dela.
+- `#video`: o lugar dos vídeos fica guardado com as marcas do guia-videos (`data-gv-secao`), escondido até o primeiro vídeo.
+- `#comecar`: o último passo leva de volta às partes.
+- Menu também no celular, numa fila que rola de lado.
+
+## As partes (`#jeitos`)
+
+Uma aberta por vez na mesma página, com link próprio (`#parte-1`…), voltar do navegador e busca funcionando. Sem JavaScript,
+aparecem todas. Cada `<article class="parte corN" id="parte-N">` tem, nesta ordem:
+
+1. **Pergunta** como título e a **resposta** em 2 ou 3 frases (`.resposta`), com a imagem da parte ao lado.
+2. **Desenho para mexer** (`.lab`): a pessoa troca uma escolha e vê a consequência. Substitui a animação do v2.0. Um por parte,
+   nunca o mesmo molde repetido, e só com fato conferido.
+3. **COMO FAZER** (`.faca-cab`: rótulo + título forte próprio) e as ações (`.faz`): *você pede* / *aparece* / *se der errado*. O que
+   aparece é a mensagem real do programa.
+4. **Confira se ficou claro** (`.quiz`): uma situação e três respostas, uma certa (`data-q="ok|…"`). A errada explica por quê.
+5. **Mais fundo** (`<details>`): o que é verdade e útil, mas nem todos precisam. É aqui que o guia fica completo.
+6. **Como no dia a dia** e **Guarde isto** (`.guarde`): uma frase.
+
+No fim das partes, a tabela "lado a lado".
+
+**Limite: 430 palavras à vista por parte** (o que está fechado não conta). O limite é por parte, não por guia. A trava confere.
+
+## Cor e imagem: nunca sombrio
+
+Nei, 25/12/2026: "as imagens e cores podem variar, como sempre fizemos, para não ficar sombrios". O primeiro piloto saiu com
+objetos cinza em fundo preto, e só amarelo. Vale também para guia v2.0 novo.
+
+- **Uma cor por parte** (`cor1` azul, `cor2` laranja, `cor3` rosa, `cor4` ciano): cartão, trilha, desenho, Como fazer e Guarde isto
+  da mesma parte usam a mesma cor. Botão continua amarelo. Verde e vermelho ficam só para certo e errado.
+- **Imagem clara em fundo de cor viva**, uma cor por tema (V18 do inema-design); nenhuma cena em fundo preto ou cinza-escuro.
+- **Gente do elenco** (V20) em ambiente claro nos cartões de `#quem`.
+- **Fundo de cor** nas seções que respondem uma pergunta (Como fazer, Quanto custa, O que vem no kit, Pegue o kit), nos dois temas.
+- Banner e banner-grade com cena colorida. Letra legível no celular: a legenda do grade tem pelo menos 39 px na arte de 1400 px.
+- Confira o print inteiro em 1366 e 390 px: duas telas seguidas só de preto = falta cor.
+
+## Como fazer um guia v2.1
+
+1. `ORIGEM.json` e `FOCO.md`, como no v2.0. Prova que é frase leva uma lista por idioma (`{"PT": […], "EN": […], "ES": […]}`).
+2. Copie `assets/modelos/v2.1/index.html`; troque o conteúdo, as imagens e os desenhos. O `novo-guia.py` ainda só cria o v2.0.
+3. Traduza também os textos do script, `data-q`, `data-c` e `data-fechada`. A mensagem do programa fica em português dentro de
+   `<code>`, com a tradução ao lado.
+4. Teste no navegador, nas três línguas: cada opção de cada desenho, a pergunta, o link direto, voltar, Copiar, sem JavaScript, e
+   1366, 768, 390 e 320 px sem rolar de lado.
+5. `pronto-para-revisar.py <repo>` até PRONTO, revisor em português e uma conferência para EN e outra para ES.
+
+## O que foi medido no primeiro guia (IA Sem Dependência, 25/12/2026)
+
+| | v2.0 | v2.1 |
+|---|---|---|
+| Palavras à vista em cada parte | 128 a 157 | 354 a 415 |
+| Telas no celular (390 px) | 26 | 25 |
+| Desenhos em que a pessoa mexe | 0 | 4 |
+
+Prova às cegas da primeira versão (um leitor de IA por página, uma vez só): 10 acertos contra 8. É pouco para afirmar que se aprende mais.

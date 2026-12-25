@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<!--
+  Guia (PT) do kit "Confere Link" (ataque homográfico). Versões: en/ e es/.
+  Fatos: código e testes do kit + fatos.md do lote (ICANN 2005, caso apple.com 2017). Letras de outro alfabeto escritas como entidade (&#x430;).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confere Link — Ataque homográfico: o golpe das letras que te enganam</title>
+<meta name="description" content="Kit grátis do INEMA. No ataque homográfico, uma letra de outro alfabeto imita o endereço da loja ou do banco. O Confere Link mostra a letra falsa, o domínio informado (xn--) e a mistura de alfabetos, no seu computador e sem internet.">
+<meta property="og:title" content="Confere Link — veja a letra falsa antes de clicar">
+<meta property="og:description" content="Ataque homográfico: o golpe das letras que te enganam. Kit grátis no inema.club, direto na internet.">
+<meta property="og:image" content="https://inematds.github.io/confere-link/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/confere-link/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/confere-link/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/confere-link/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+#verificar{scroll-margin-top:85px}
+#verificar .verificador-campo{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:8px 0 12px}
+#verificar label{font-weight:600}
+#verificar input{flex:1 1 240px;min-width:0;width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font:inherit}
+#verificar input:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+#verificar .btn{cursor:pointer}
+#resultado-verificador{margin-top:16px;overflow-wrap:anywhere}
+#resultado-verificador:empty,#resultado-verificador strong:empty,#resultado-verificador p:empty{display:none}
+#resultado-verificador p{white-space:pre-wrap;margin:6px 0 0}
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🔎 Confere Link</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções">
+    <a href="#respostas">3 respostas</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#video">Vídeos</a><a href="#prova">Medido</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a class="on" href="./" aria-current="true">PT</a>
+    <a href="en/">EN</a>
+    <a href="es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="nm">Confere Link</span> <span class="esp">Ataque homográfico: o golpe das letras que te enganam</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Você vê o link do banco.</span> <span class="l">Uma letra pode ser falsa.</span> <span class="l"><em>Veja qual antes de clicar.</em></span></span>
+    </h1>
+    <p class="lead">No ataque homográfico, o golpista troca uma letra do endereço por outra de outro alfabeto, com o mesmo desenho, e o link da loja ou do banco leva você ao site de outro dono, que pede a sua senha e pode levar o seu dinheiro. O Confere Link mostra a letra impostora, o domínio informado e avisa a mistura de alfabetos.</p>
+  </div>
+  <figure class="f2"><img src="assets/banner.jpg" alt="Confere Link: veja a letra falsa antes de clicar" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#verificar">Conferir um link
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Ver os vídeos</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis. Cole um endereço para conferir no navegador.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A checagem roda no seu navegador, sem abrir o site nem enviar o endereço.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>8 de 8 testes passando, entre eles o caso apple.com de letras russas de 2017.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="assets/hero.jpg" alt="Mão segurando o celular; uma lupa destaca em vermelho uma letra da barra de endereço" width="1100" height="733"></figure>
+</div></header>
+
+<main>
+
+<section id="verificar" aria-labelledby="titulo-verificador"><div class="wrap"><div class="col bloco">
+  <h2 id="titulo-verificador">Conferir um link</h2>
+  <p class="sub">Cole o endereço que você recebeu. A análise roda no seu navegador, sem abrir o site nem enviar o endereço.</p>
+  <form id="form-verificador" hidden novalidate data-suspeito="Suspeito" data-atencao="Atenção: domínio com caracteres internacionais" data-comum="Nenhum sinal de letras disfarçadas encontrado" data-invalido="Cole um endereço de site válido, como exemplo.com." data-dominio="Domínio:" data-codigo="Forma codificada:" data-posicao="Posição" data-equivale="se parece com" data-parecidas="Letras parecidas:" data-mistura="Há letras de alfabetos diferentes na mesma parte do domínio.">
+    <label for="endereco-verificador">Endereço do site</label>
+    <div class="verificador-campo">
+      <input id="endereco-verificador" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="8192" dir="ltr" aria-describedby="limite-verificador" placeholder="https://example.com">
+      <button type="submit" class="btn">Conferir</button>
+    </div>
+    <p class="mut" id="limite-verificador">O resultado cobre sinais de letras parecidas e mistura de alfabetos. Mesmo sem alerta, confirme o endereço por uma fonte de confiança.</p>
+    <div id="resultado-verificador" role="status" aria-atomic="true"><strong></strong><p dir="auto"></p></div>
+  </form>
+  <noscript><p class="mut">Ative o JavaScript para usar a checagem no navegador.</p></noscript>
+</div></div></section>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">Para que serve este kit</p>
+  <p class="frase"><strong>Você quer saber, antes de clicar, se o endereço que chegou por mensagem é mesmo da loja ou do banco.</strong> Este kit gratuito traz três coisas:</p>
+  <ul class="tres-j">
+    <li><b>o verificador</b>: você cola o endereço e ele mostra a letra impostora, o domínio informado e o alerta;</li>
+    <li><b>o checklist</b>: três passos para você e a sua família não caírem no golpe;</li>
+    <li><b>a mesma checagem para o seu sistema</b>: o cadastro recusa o endereço disfarçado.</li>
+  </ul>
+  <p class="mut">O guia confere endereços no navegador. O kit também roda no computador, sem internet.</p>
+
+  <h2 style="margin-top:44px">O que é o ataque homográfico</h2>
+  <p class="sub">Para o computador, cada letra é um número. O "a" do português e o "&#x430;" do alfabeto russo (o cirílico) têm o mesmo desenho, mas números diferentes. Então o endereço com a letra russa é outro endereço, com outro dono, mesmo parecendo idêntico.</p>
+  <div class="gemeas" aria-label="Exemplo: duas letras iguais com códigos diferentes">
+    <div class="gemea"><div class="letra">a</div><div class="cod">U+0061</div><div class="rot">a do português</div></div>
+    <div class="gemea f"><div class="letra">&#x430;</div><div class="cod">U+0430</div><div class="rot">a russo (cirílico)</div></div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> gêmeos idênticos. Na foto, ninguém diz quem é quem, mas cada um tem o seu documento. O golpe é mandar o gêmeo errado no lugar do certo; o Confere Link pede o documento de cada letra.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quem</p>
+  <h2>É para você se…</h2>
+  <div class="publicos">
+    <article class="pub"><img class="quem-img" src="assets/quem-leigo.jpg" alt="Mulher olha com atenção um link que chegou no celular" loading="lazy" width="760" height="507">
+      <h3>Você recebe link por mensagem</h3>
+      <p>Promoção, aviso do banco, entrega atrasada. Antes de clicar, você quer um jeito simples de saber se o endereço é o que parece.</p>
+      <p class="usa">Usa: <b>o checklist</b> e <b>o verificador</b></p></article>
+    <article class="pub"><img class="quem-img" src="assets/quem-familia.jpg" alt="Filho mostra o celular para a mãe e explica com calma" loading="lazy" width="760" height="507">
+      <h3>Você cuida de quem tem menos prática</h3>
+      <p>Pais, avós, a equipe que atende cliente. Você quer uma folha curta para mandar no grupo, com o que fazer quando chega um link com pressa.</p>
+      <p class="usa">Usa: <b>o checklist</b></p></article>
+    <article class="pub"><img class="quem-img" src="assets/quem-dev.jpg" alt="Desenvolvedor diante de um formulário de cadastro com um campo marcado em vermelho" loading="lazy" width="760" height="507">
+      <h3>Você tem um sistema que recebe endereços</h3>
+      <p>Cadastro de lojas, de links, de e-mails. A mesma checagem entra no seu sistema e recusa o endereço que mistura alfabetos, antes de ele ir para o ar.</p>
+      <p class="usa">Usa: <b>a checagem no cadastro</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="O golpe da letra igual, a letra falsa em destaque, o domínio informado, onde o golpe chega, 3 passos e como começar" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Como funciona</p>
+  <h2>Como o Confere Link confere, em 3 passos</h2>
+  <p class="sub">Você só faz o passo 1. O resto leva menos de um segundo.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Você cola o endereço</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Copia o link da mensagem (sem abrir) e cola no Confere Link. Pode ser o link inteiro, com "https://" e o resto.</p></div>
+      <p class="porque"><span>Por quê</span>Ele só precisa do texto. Copiar não abre o site.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Ele pede o documento de cada letra</h3></header>
+      <div class="quem"><span class="tag prog">O programa</span><p>Separa o nome do site, olha de que alfabeto é cada letra e escreve o endereço como o computador vê: a forma que começa com <code>xn--</code>, usada para nome com letra especial.</p></div>
+      <p class="porque"><span>Por quê</span>A forma <code>xn--</code> identifica um domínio com caracteres internacionais. Ela também aparece em endereços com acentos legítimos.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Você lê uma de três respostas</h3></header>
+      <div class="quem"><span class="tag prog">O programa</span><p>No guia, o resultado mostra o domínio informado e lista as letras parecidas que encontrou. Leia o alerta antes de decidir.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Se deu SUSPEITO, não entra: digita o endereço certo você mesmo.</p></div>
+      <p class="porque"><span>Por quê</span>A decisão fica com você, com a prova na tela.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== AS 3 RESPOSTAS ========== -->
+<section id="respostas"><div class="wrap">
+  <p class="kicker">As 3 respostas</p>
+  <h2>SUSPEITO, Atenção ou OK: o que cada uma quer dizer</h2>
+  <p class="sub">Cada animação abaixo é a conferência de um endereço de exemplo, letra por letra, com a saída do kit local em Python. São exemplos: não digite nem visite esses endereços.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l">
+      <div class="scan" data-scan data-host="&#x430;mazon.com" data-marca="i........." data-rot-i="russo">
+        <div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div>
+        <p class="lbl">O que você vê</p>
+        <div class="letras" data-letras></div>
+        <p class="lbl">O que o computador vê</p>
+        <p class="verdade">xn--mazon-3ve.com</p>
+        <p class="veredito s">SUSPEITO: mistura de alfabetos. Imita amazon.com; não é esse endereço.</p>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Resposta 1</p>
+        <h3>SUSPEITO</h3>
+        <p class="bom">Tem letra de outro alfabeto imitando uma letra comum.</p>
+        <p>Aqui a primeira letra é o "&#x430;" russo. O kit mostra a letra em destaque, diz que ela parece o "a", mostra o domínio informado e diz qual endereço está sendo imitado. Ele também avisa quando o nome inteiro está em outro alfabeto, como no caso apple.com de 2017.</p>
+        <p class="analogia"><b>O que fazer:</b> não entre. Abra o site digitando o endereço você mesmo, ou pelo favorito que você já salvou.</p>
+        <ul class="chips"><li>letra impostora em destaque</li><li>com que letra ela se parece</li><li>o endereço imitado</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="scan" data-scan data-host="a&#xe7;a&#xed;.com.br" data-marca=".e.e......." data-rot-e="acento">
+        <div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div>
+        <p class="lbl">O que você vê</p>
+        <div class="letras" data-letras></div>
+        <p class="lbl">O que o computador vê</p>
+        <p class="verdade">xn--aa-4iaz.com.br</p>
+        <p class="veredito a">Atenção: tem letra especial, sem mistura de alfabetos.</p>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Resposta 2</p>
+        <h3>Atenção</h3>
+        <p class="bom">Tem letra especial, mas do mesmo alfabeto.</p>
+        <p>O "ç" e o "í" do português também viram a forma <code>xn--</code>, e um site com acento pode ser legítimo. Por isso o kit não grita: ele avisa e deixa você conferir.</p>
+        <p class="analogia"><b>O que fazer:</b> confira se é mesmo o site que você queria. Na dúvida, digite você mesmo o endereço que você conhece.</p>
+        <ul class="chips"><li>forma xn--</li><li>sem mistura de alfabetos</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="scan" data-scan data-host="amazon.com" data-marca="..........">
+        <div class="ctl"><span class="exemplo" style="margin-left:0">exemplo</span><button type="button" data-btn>Pausar</button></div>
+        <p class="lbl">O que você vê</p>
+        <div class="letras" data-letras></div>
+        <p class="lbl">O que o computador vê</p>
+        <p class="verdade">amazon.com</p>
+        <p class="veredito k">OK: só letras simples, sem letra de outro alfabeto.</p>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Resposta 3</p>
+        <h3>OK</h3>
+        <p class="bom">Só letras comuns: o que você vê é o que o computador vê.</p>
+        <p>O kit não achou letra falsa. Isso não quer dizer que o site seja honesto: ele só confere as letras, não a reputação do site.</p>
+        <p class="analogia"><b>O que fazer:</b> o passo 1 do checklist vale sempre. Link de banco ou loja que chegou por mensagem, você digita ou usa o favorito.</p>
+        <ul class="chips"><li>sem letra de outro alfabeto</li><li>não é selo de site seguro</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>SUSPEITO</th><th>Atenção</th><th>OK</th></tr></thead>
+    <tbody>
+      <tr><th>Quando aparece</th><td>letra de outro alfabeto imitando uma comum, ou alfabetos misturados no mesmo nome</td><td>letra especial do mesmo alfabeto (acento)</td><td>só letras simples</td></tr>
+      <tr><th>Forma xn--</th><td>sim</td><td>sim</td><td>não</td></tr>
+      <tr><th>O que fazer</th><td>não entrar; digitar o endereço certo</td><td>conferir se é o site que você queria</td><td>seguir o checklist mesmo assim</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Questões importantes</p>
+  <h2>Duas perguntas antes de confiar</h2>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>1</span>O navegador já não me protege?</h3>
+  <p class="sub">Em parte. Hoje os navegadores costumam mostrar a forma <code>xn--</code> quando um endereço mistura alfabetos. Mas nem sempre, e o golpe quase nunca chega pelo navegador.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Onde o navegador falha</h3>
+      <p>Quando o nome inteiro está num alfabeto só. Em 2017, um pesquisador registrou um endereço feito só de letras russas que o Chrome e o Firefox mostravam como "apple.com". Os navegadores corrigiram depois.</p>
+      <p class="medido">O Confere Link pega esse caso: está nos testes do kit.</p>
+    </div>
+    <div class="bloco">
+      <h3>Onde o golpe chega <span class="exemplo">exemplo</span></h3>
+      <p class="mut">Mensagem, SMS, e-mail e rede social mostram o texto bonito. A forma <code>xn--</code> não aparece ali. Mensagens inventadas:</p>
+      <div class="msgs">
+        <p class="msg">Só hoje: 70% de desconto! Confirme seu pedido em <u>&#x430;mazon.com/oferta</u></p>
+        <p class="msg">Seu acesso será bloqueado em 10 minutos. Entre em <u>b&#x430;nco.com.br/seguranca</u></p>
+      </div>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> o porteiro do prédio confere o crachá de quem entra pela portaria. Mas o golpe vem pelo interfone, com a voz certinha. O Confere Link é você pedindo o documento antes de abrir.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>2</span>Se não tem letra estranha, o link é seguro?</h3>
+  <p class="sub">Não. O Confere Link confere um tipo de golpe: a letra de outro alfabeto. Há outros jeitos de imitar um endereço só com letras comuns, e esses ele não pega.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>O que ele pega</h3>
+      <ul class="lista sim">
+        <li><div><strong>Letra de outro alfabeto imitando uma comum</strong><span>as mais usadas do alfabeto russo e do grego.</span></div></li>
+        <li><div><strong>Mistura de alfabetos no mesmo nome</strong><span>o guia sinaliza misturas entre os alfabetos que reconhece.</span></div></li>
+        <li><div><strong>O endereço já escrito na forma xn--</strong><span>ele desfaz e mostra como a pessoa veria.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O que ele não pega</h3>
+      <ul class="lista">
+        <li><div><strong>Imitação só com letras comuns</strong><span>uma palavra a mais, "rn" no lugar de "m", zero no lugar do "o".</span></div></li>
+        <li><div><strong>Site falso com nome qualquer</strong><span>ele não consulta lista de sites de golpe.</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> o detector de nota falsa confere a marca d'água. Ele não diz se quem está pagando é honesto. Por isso o checklist começa por "não clique em link de banco que chegou por mensagem".</p>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE INSTALAR ========== -->
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Quanto custa</p>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são grátis. Conferir um link no navegador ou no seu computador não custa nada e não usa IA. Só o jeito com ajuda da IA pede uma assinatura do Claude ou do ChatGPT: confira o preço no site oficial. O kit não usa serviço cobrado por uso.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Opcional. O Claude Code ou o Codex explica o kit, baixa, testa e comenta cada resposta. Isso gasta o limite do seu plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>O verificador roda no navegador ou no computador com Python, sem abrir o link e sem gastar IA. Os testes também rodam no computador.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Conferir um endereço no guia, pelo navegador</td><td data-l="Quem faz">⚙️ verificador da página</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Colar o pedido pronto para a IA explicar, baixar e testar o kit (opcional)</td><td data-l="Quem faz">🧠 Claude Code ou Codex</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Rodar os testes do verificador</td><td data-l="Quem faz">⚙️ Python</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Conferir um endereço no computador</td><td data-l="Quem faz">⚙️ Python</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Decidir o que fazer com a resposta, seguindo o checklist</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Ligar a checagem ao seu cadastro com ajuda da IA (opcional)</td><td data-l="Quem faz">🧠 Claude Code ou Codex</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+</table></div>
+<p class="cu-n">Pedir à IA que confira cada endereço gasta o limite do plano toda vez; rodar o verificador direto não gasta.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Para usar o kit local</p>
+  <h2>O que você precisa ter, e o que o kit não promete</h2>
+  <p class="sub"><strong>Conferir pelo celular.</strong> No navegador do celular, use <a href="#verificar">Conferir um link</a>.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Você precisa de</h3>
+      <ul class="lista sim">
+        <li><div><strong>Um computador com Python 3.8 ou mais novo.</strong><span>Python é a linguagem em que o kit foi escrito. Quase sempre já vem no Linux; no Mac e no Windows pode ser preciso instalar, e a sua IA faz isso com o seu sim.</span></div></li>
+        <li><div><strong>O Claude Code ou o Codex, para o jeito mais fácil.</strong><span>São IAs que mexem em arquivos e rodam programas no seu computador, sempre pedindo licença. Testado em Linux, com Python 3.12, em 09/12/2026.</span></div></li>
+        <li><div><strong>Nada mais.</strong><span>Sem internet na hora de conferir, sem conta, sem serviço pago. O kit é grátis.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O kit não promete</h3>
+      <ul class="lista">
+        <li><div><strong>Pegar todo golpe de link.</strong><span>Ele confere letra de outro alfabeto. Imitação com letras comuns passa.</span></div></li>
+        <li><div><strong>Dizer que um site é seguro.</strong><span>OK quer dizer só "sem letra de outro alfabeto".</span></div></li>
+        <li><div><strong>Acertar sempre o "parece com".</strong><span>A lista de letras parecidas é curta. A checagem cobre alguns alfabetos e letras parecidas.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="kit"><div class="wrap">
+<p class="kicker">O que vem no kit</p>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para você descobrir, antes de clicar, se um endereço que chegou por mensagem esconde letra de outro alfabeto imitando uma letra comum. Para isso, você recebe tudo o que está na lista abaixo. É grátis e fica numa pasta só; no computador, o verificador precisa do Python, a linguagem em que foi escrito.</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Verificador de endereços</strong><span>mostra a letra impostora e o endereço como o computador lê; responde em português: SUSPEITO, Atenção ou OK, sem abrir o link.</span></div></li>
+<li><div><strong>Checagem para o seu sistema</strong><span>avisa ao seu cadastro se o endereço é suspeito e por quê, para ele poder recusar. Você ou a sua IA faz a ligação.</span></div></li>
+<li><div><strong>Checklist para a família</strong><span>ensina três passos para não cair no golpe e explica o que fazer com cada resposta do verificador.</span></div></li>
+<li><div><strong>Pedido pronto para a sua IA</strong><span>pede ao Claude Code ou ao Codex que explique o kit, baixe e teste com o seu sim, e confira os endereços que você colar.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Playbook para construir do zero</strong><span>mostra como refazer o verificador desde a pasta vazia, com pedidos para a IA e um exemplo de cadastro que recusa.</span></div></li>
+<li><div><strong>Testes do verificador</strong><span>confere em 8 casos se o verificador responde certo, como letra russa, acento do português e endereço vazio.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Na prática</p>
+  <h2>Para começar, cole este pedido na sua IA</h2>
+  <ol class="tres">
+    <li><p>Abra o <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> ou o <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> numa pasta sua.</p></li>
+    <li><p>Cole o pedido. A IA lê o kit e explica, em linguagem simples, o que ele faz e o que não faz.</p></li>
+    <li><p>Diga sim. Depois cole um endereço que chegou para você e leia a resposta: SUSPEITO, Atenção ou OK.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/confere-link (o README, o CHECKLIST.md e o confere_link.py). Me explique em linguagem simples o que ele confere e o que ele não confere. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Depois, cada vez que eu colar um endereço, rode o Confere Link sem abrir o link e me explique a resposta (SUSPEITO, Atenção ou OK) e o que eu devo fazer. Se eu tiver um sistema que recebe endereços ou links (um cadastro, por exemplo), olhe o meu projeto e me diga onde a checagem entraria para recusar o endereço suspeito, sem mudar nada antes do meu sim.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Quer conferir sem instalar?</h3><p class="mut"><a href="#verificar">Use o verificador deste guia.</a></p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: é um programa pequeno, num arquivo só. Ele está no repositório <a href="https://github.com/inematds/confere-link" target="_blank" rel="noopener">github.com/inematds/confere-link</a>.</p></div>
+    <div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos, a checagem no cadastro e os testes estão no <a href="https://github.com/inematds/confere-link#instala%C3%A7%C3%A3o-t%C3%A9cnica" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/confere-link/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Vídeos</p>
+  <h2>Prefere assistir? O golpe e o kit em vídeo</h2>
+  <div class="video16">
+    <iframe src="https://www.youtube-nocookie.com/embed/nY8Mji2bWhE" title="Ataque homográfico: a letra de outro alfabeto que imita o endereço do seu banco" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <div class="videos">
+    <figure class="short"><a href="https://www.youtube.com/shorts/Wlf9G6FDrFA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Wlf9G6FDrFA/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Wlf9G6FDrFA/hqdefault.jpg'" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span><span class="vh">Assistir o vídeo curto no YouTube</span></a><figcaption>Para quem tem um sistema: como barrar no cadastro</figcaption></figure>
+    <!-- SHORT2 -->
+  </div>
+</div><div class="wrap"><!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<style>.gv{--gv-a:var(--amb,var(--fill,#FACC15));--gv-l:var(--line,#272730);--gv-c:var(--card,#16161e);--gv-m:var(--mut,#9a9aa6);margin-top:22px}.gv-grp+.gv-grp{margin-top:44px;padding-top:30px;border-top:1px solid var(--gv-l)}.gv h3{font-family:inherit;font-size:1.15rem;font-weight:700;margin:0 0 16px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.gv h3:before{content:"";width:4px;height:1em;border-radius:2px;background:var(--gv-a);align-self:center}.gv-n{font-size:.8rem;font-weight:500;color:var(--gv-m)}.gv-ex{display:grid;gap:18px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;max-width:1100px}.gv-ex.gv-1{grid-template-columns:minmax(0,860px)}.gv-o{font-size:.75rem;color:var(--gv-m);font-weight:400;margin-left:6px}.gv-g{display:grid;gap:18px 14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.gv-g.gv-s{grid-template-columns:repeat(auto-fill,minmax(150px,190px))}.gv-c{margin:0;min-width:0}.gv-v{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--gv-l);border-radius:14px;overflow:hidden;background:#000;cursor:pointer;padding:0}.gv-s .gv-v{aspect-ratio:9/16}.gv-ex>.gv-c:first-child .gv-v{border-radius:16px}.gv-v img{width:100%;height:100%;object-fit:cover;display:block}.gv-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.gv-p{position:absolute;left:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:var(--gv-a);box-shadow:0 3px 14px rgba(0,0,0,.55);transition:transform .15s}.gv-v:hover .gv-p{transform:scale(1.1)}.gv-ex>.gv-c:first-child .gv-p{width:56px;height:56px;left:14px;bottom:14px}.gv-p:after{content:"";position:absolute;left:16px;top:12px;border-left:14px solid #0c0c10;border-top:9px solid transparent;border-bottom:9px solid transparent}.gv-ex>.gv-c:first-child .gv-p:after{left:22px;top:17px;border-left-width:17px;border-top-width:11px;border-bottom-width:11px}.gv-t{margin:8px 2px 0;font-size:.88rem;line-height:1.35;color:var(--txt,#e9e9ee)}.gv-ex>.gv-c:first-child .gv-t{font-size:1rem}.gv-r{display:flex;gap:12px;align-items:center;border:1px solid var(--gv-l);border-radius:12px;background:var(--gv-c);padding:8px;text-decoration:none;color:inherit}.gv-r img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.gv-r span{font-size:.9rem;line-height:1.35}@media(max-width:700px){.gv-ex{grid-template-columns:1fr}.gv-grp+.gv-grp{margin-top:34px;padding-top:24px}}@media(max-width:600px){.gv-g.gv-s{grid-template-columns:1fr 1fr}.gv-t{font-size:.82rem}.gv-r img{width:96px}}</style><div class="gv"><div class="gv-grp"><h3>Entenda o projeto<span class="gv-n">2</span></h3><div class="gv-ex"><div class="gv-c"><button type="button" class="gv-v" data-id="8MgPy04kaxY" aria-label="Assistir: Confere Link — veja a letra falsa antes de abrir um link de pagamento"><img src="https://i.ytimg.com/vi/8MgPy04kaxY/hqdefault.jpg" alt="" loading="lazy"><span class="gv-p"></span></button><p class="gv-t">Confere Link — veja a letra falsa antes de abrir um link de pagamento</p></div><div class="gv-c"><button type="button" class="gv-v" data-id="4oVUrHgFBm0" aria-label="Assistir: Confere Link — como identificar um domínio homográfico e ler a forma xn--"><img src="https://i.ytimg.com/vi/4oVUrHgFBm0/hqdefault.jpg" alt="" loading="lazy"><span class="gv-p"></span></button><p class="gv-t">Confere Link — como identificar um domínio homográfico e ler a forma xn--</p></div></div></div><div class="gv-grp"><h3>Shorts do projeto<span class="gv-n">1</span></h3><div class="gv-g gv-s"><div class="gv-c"><button type="button" class="gv-v" data-id="G1yzW4HU2MI" aria-label="Assistir: Uma letra do link do banco pode ser falsa: veja qual antes de clicar com o Confere Link"><img src="https://i.ytimg.com/vi/G1yzW4HU2MI/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/G1yzW4HU2MI/hqdefault.jpg'"><span class="gv-p"></span></button><p class="gv-t">Uma letra do link do banco pode ser falsa: veja qual antes de clicar com o Confere Link</p></div></div></div></div><script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".gv-v");if(!b||b.dataset.on)return;b.dataset.on=1;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.id+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label")||"";b.appendChild(f);});</script>
+<!-- VIDEOS:FIM --></div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>Conferido nos testes e nas fontes</h2>
+  <div class="numeros">
+    <div class="numero"><b>8 de 8</b><span>testes automáticos do kit passando em 09/12/2026: endereço comum, "&#x430;" russo, nome todo em russo (apple.com), forma xn--, acento legítimo, endereço com porta, entrada vazia e código de saída.</span></div>
+    <div class="numero"><b>U+0430</b><span>é o número do "&#x430;" russo. O do "a" comum é U+0061. Mesmo desenho, endereço diferente.</span></div>
+    <div class="numero"><b>2005</b><span>em fevereiro, a ICANN, que coordena os nomes da internet, publicou um alerta sobre ataques homográficos.</span></div>
+    <div class="numero"><b>2017</b><span>um endereço só de letras russas aparecia como "apple.com" no Chrome e no Firefox, até os navegadores corrigirem.</span></div>
+  </div>
+  <p class="sub" style="font-size:.93rem">Fontes: <a href="https://www.icann.org/en/announcements/details/icann-statement-on-idn-homograph-attacks-and-request-for-public-comment-23-2-2005-en" target="_blank" rel="noopener">alerta da ICANN (2005)</a> e <a href="https://en.wikipedia.org/wiki/IDN_homograph_attack" target="_blank" rel="noopener">IDN homograph attack, Wikipedia</a> (em inglês). Testes: pasta <a href="https://github.com/inematds/confere-link/tree/main/tests" target="_blank" rel="noopener">tests</a> do kit.</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Perguntas</p>
+  <h2>Perguntas antes de começar</h2>
+  <div class="faq">
+    <details><summary>Preciso programar?</summary><p>Abra <a href="#verificar">Conferir um link</a> e cole o endereço. Para baixar o kit local, siga os passos acima.</p></details>
+    <details><summary>Custa alguma coisa?</summary><p>O kit é grátis e aberto. Conferir não usa internet nem serviço pago. Se você usar a IA para rodar, ela trabalha pela sua assinatura do Claude ou do Codex.</p></details>
+    <details><summary>Ele abre o link?</summary><p>Não. Ele lê só o texto do endereço. Por isso pode conferir o link sem risco.</p></details>
+    <details><summary>Serve para link de e-mail, SMS e WhatsApp?</summary><p>Sim. Copie o endereço do link, sem abrir, e cole. É justamente ali que o golpe aparece com o texto bonito.</p></details>
+    <details><summary>Deu SUSPEITO num site que eu conheço. E agora?</summary><p>Não entre por esse link. Digite o endereço que você conhece ou use o favorito. Se o site for seu, o kit mostra exatamente qual letra é de outro alfabeto.</p></details>
+    <details><summary>Dá para pôr no meu sistema?</summary><p>Sim. A mesma checagem é uma função que o seu cadastro chama antes de aceitar um endereço; a resposta diz se é suspeito. O pedido acima faz a IA mostrar onde ela entraria, e o README traz o exemplo.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>Você já recebeu um link que parecia de verdade e não era?</h2>
+  <p>O kit Confere Link é grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <div class="cta"><a class="btn" href="#verificar">Conferir um link</a></div>
+  <p class="tresv"><a href="https://github.com/inematds/confere-link/blob/main/CHECKLIST.md" target="_blank" rel="noopener">Checklist</a><a href="https://github.com/inematds/confere-link/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a><a href="https://github.com/inematds/confere-link" target="_blank" rel="noopener">O kit no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Confere Link · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/confere-link" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
+<script>
+/* Textos da interface (traduzir nas versões en/ e es/) */
+var T={temaClaro:'Tema claro',temaEscuro:'Tema escuro',copiado:'Copiado',avisoCopiado:'Pedido copiado.',selecione:'Selecione o texto e copie',pausar:'Pausar',repetir:'Repetir'};
+(function(){
+  var K='confere-link-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* Conferência animada: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PASSO=380, FIM=3200;
+  var cenas=[].slice.call(document.querySelectorAll('[data-scan]')).map(function(el){
+    var host=Array.from(el.getAttribute('data-host')), marca=el.getAttribute('data-marca'), box=el.querySelector('[data-letras]');
+    var lts=host.map(function(ch,i){
+      var d=document.createElement('span'); d.className='lt';
+      var c=document.createElement('span'); c.className='c'; c.textContent=ch;
+      var r=document.createElement('span'); r.className='r';
+      var m=marca.charAt(i); if(m==='i') r.textContent=el.getAttribute('data-rot-i')||''; if(m==='e') r.textContent=el.getAttribute('data-rot-e')||'';
+      d.appendChild(c); d.appendChild(r); box.appendChild(d); return {el:d,m:m};
+    });
+    var btn=el.querySelector('[data-btn]');
+    var s={el:el,lts:lts,btn:btn,t:0,vis:false,play:!reduz,total:lts.length*PASSO+FIM};
+    btn.onclick=function(){ if(reduz){ s.t=0; s.play=true; } else if(s.t>=s.total-1){ s.t=0; s.play=true; } else s.play=!s.play; btn.textContent=s.play?T.pausar:T.repetir; kick(); };
+    if(reduz){ btn.textContent=T.repetir; desenha(s,s.total-1); } else desenha(s,0);
+    return s;
+  });
+  function desenha(s,t){
+    var k=Math.floor(t/PASSO);
+    s.lts.forEach(function(l,i){
+      l.el.classList.toggle('cur',i===k);
+      var feito=i<k;
+      l.el.classList.toggle('ok',feito&&l.m==='.');
+      l.el.classList.toggle('imp',feito&&l.m==='i');
+      l.el.classList.toggle('esp',feito&&l.m==='e');
+    });
+    s.el.classList.toggle('fim',k>=s.lts.length);
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){ if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){ rodando=true; ult=performance.now(); requestAnimationFrame(loop); } }
+  function loop(now){ var dt=Math.min(64,now-ult); ult=now; var algum=false;
+    cenas.forEach(function(s){ if(!s.vis||!s.play) return; algum=true; s.t+=dt;
+      if(reduz&&s.t>=s.total-1){ s.t=s.total-1; s.play=false; s.btn.textContent=T.repetir; }
+      else if(s.t>=s.total) s.t=0;
+      desenha(s,s.t); });
+    if(algum) requestAnimationFrame(loop); else rodando=false; }
+  kick();
+})();
+</script>
+<script src="assets/verificador.js" defer></script>
+</body>
+</html>
