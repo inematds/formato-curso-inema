@@ -31,7 +31,7 @@ video → prova → perguntas → fecho.
 ## As partes (`#jeitos`)
 
 Uma aberta por vez na mesma página, com link próprio (`#parte-1`…), voltar do navegador e busca funcionando. Sem JavaScript,
-aparecem todas. Cada `<article class="parte corN" id="parte-N">` tem, nesta ordem:
+aparecem todas. Cada `<article class="parte" id="parte-N">` tem, nesta ordem:
 
 1. **Pergunta** como título e a **resposta** em 2 ou 3 frases (`.resposta`), com a imagem da parte ao lado.
 2. **Desenho para mexer** (`.lab`): a pessoa troca uma escolha e vê a consequência. Substitui a animação do v2.0. Um por parte,
@@ -46,18 +46,19 @@ No fim das partes, a tabela "lado a lado".
 
 **Limite: 430 palavras à vista por parte** (o que está fechado não conta). O limite é por parte, não por guia. A trava confere.
 
-## Cor e imagem: nunca sombrio
+## Cor e imagem: a página não muda, a cor vem das imagens
 
-Nei, 25/12/2026: "as imagens e cores podem variar, como sempre fizemos, para não ficar sombrios". O primeiro piloto saiu com
-objetos cinza em fundo preto, e só amarelo. Vale também para guia v2.0 novo.
+Nei, 25/12/2026: "as imagens e cores podem variar, como sempre fizemos, para não ficar sombrios. só olhar como fazíamos antes" e, quando
+a página saiu com uma cor por nível, seções de fundo colorido e cenas em fundo liso vivo: "**não quero colorido assim, apenas comentei
+sobre as cores das imagens como antes eram feitas**". Vale também para o v2.0.
 
-- **Uma cor por parte** (`cor1` azul, `cor2` laranja, `cor3` rosa, `cor4` ciano): cartão, trilha, desenho, Como fazer e Guarde isto
-  da mesma parte usam a mesma cor. Botão continua amarelo. Verde e vermelho ficam só para certo e errado.
-- **Imagem clara em fundo de cor viva**, uma cor por tema (V18 do inema-design); nenhuma cena em fundo preto ou cinza-escuro.
-- **Gente do elenco** (V20) em ambiente claro nos cartões de `#quem`.
-- **Fundo de cor** nas seções que respondem uma pergunta (Como fazer, Quanto custa, O que vem no kit, Pegue o kit), nos dois temas.
-- Banner e banner-grade com cena colorida. Letra legível no celular: a legenda do grade tem pelo menos 39 px na arte de 1400 px.
-- Confira o print inteiro em 1366 e 390 px: duas telas seguidas só de preto = falta cor.
+- **Página:** preto `#0c0c10` e amarelo, como no v2.0. Nada de cor por parte, fundo colorido de seção ou barra colorida em cartão.
+- **Cenas (V18):** estúdio escuro, herói grande, nítido e bem iluminado, contraluz viva que **muda com o tema** (azul, verde, ciano,
+  vermelho) e dourado só num detalhe. Reprovado dos dois lados: objeto cinza sem luz de cor (sombrio) e fundo liso colorido (alegre demais).
+- **Gente do elenco** (V20), em luz natural, nos cartões de `#quem`.
+- **Banner:** cena à direita, título branco (peso forte e fino) com a palavra de destaque em dourado metálico. **Grade:** cena no alto e
+  fileira de 6 cartões escuros com borda dourada e ícone de traço. Referências: `plano-b-da-ia`, `confere-link`, `jarvis-v5-intelecto`.
+- Confira o print inteiro ao lado do print desses guias.
 
 ## Como fazer um guia v2.1
 
