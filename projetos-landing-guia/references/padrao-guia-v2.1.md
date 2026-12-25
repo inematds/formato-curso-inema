@@ -8,9 +8,24 @@ completo e fácil de absorver".
 
 ## Quando usar
 
-- **v2.1:** o assunto tem de 2 a 6 partes, e em cada uma a pessoa precisa entender algo, fazer algo e saber se deu certo.
-- **v2.0:** ferramenta ou assunto que se explica numa leitura. É o que o `novo-guia.py` cria.
-- Na dúvida, v2.0. Guia publicado não muda de formato sem o Nei pedir.
+**É o padrão de todo guia novo** (Nei, 25/12/2026: "por que não poderiam ser para todos novos" / "mas os níveis podem variar"). O
+`novo-guia.py` já cria nele. O v2.0 fica guardado, para quando o Nei pedir (`novo-guia.py <repo> --v2.0`). Guia publicado não muda de
+formato sem ele pedir.
+
+**A quantidade e o nome das partes são os do assunto.** Uma, três, sete; níveis, passos, perguntas, regras, jeitos. Os 4 níveis são do
+IA Sem Dependência, não do modelo. Conte o que o assunto tem antes de escrever (`--partes N`); nunca estique nem corte para fechar um
+número. Com uma parte só, saem a trilha e a tabela "lado a lado", e o `#quem` volta aos cartões "É para você se…".
+
+**A peça que não serve ao assunto sai, com o motivo escrito na parte.** Nunca invente conteúdo para preencher:
+
+| Sai | Quando | Marca |
+|---|---|---|
+| desenho para mexer | não há escolha com consequência para mostrar | `<!-- SEM-DESENHO: motivo -->` |
+| Como fazer | parte só para entender, nada a executar | `<!-- SEM-FAZER: motivo -->` |
+| pergunta | não há o que confundir | `<!-- SEM-PERGUNTA: motivo -->` |
+| Mais fundo | tudo o que importa já está à vista | `<!-- SEM-FUNDO: motivo -->` |
+
+Resposta, imagem e Guarde isto ficam sempre.
 
 A página se declara no `<head>`: `<meta name="guia-formato" content="2.1">`. É isso que liga a conferência `formato21` da trava.
 
@@ -63,7 +78,9 @@ sobre as cores das imagens como antes eram feitas**". Vale também para o v2.0.
 ## Como fazer um guia v2.1
 
 1. `ORIGEM.json` e `FOCO.md`, como no v2.0. Prova que é frase leva uma lista por idioma (`{"PT": […], "EN": […], "ES": […]}`).
-2. Copie `assets/modelos/v2.1/index.html`; troque o conteúdo, as imagens e os desenhos. O `novo-guia.py` ainda só cria o v2.0.
+2. `novo-guia.py <repo> --partes N` cria o corpo com cada texto marcado; `--monta` e `--idiomas` funcionam como no v2.0. O desenho sai
+   sem programar: botões `data-ver` num `.ops[data-grupo]` e um `[data-caso]` por resultado (dois grupos: `data-caso="a+b"`).
+   Desenho mais elaborado: veja os quatro do modelo em `assets/modelos/v2.1/`.
 3. Traduza também os textos do script, `data-q`, `data-c` e `data-fechada`. A mensagem do programa fica em português dentro de
    `<code>`, com a tradução ao lado.
 4. Teste no navegador, nas três línguas: cada opção de cada desenho, a pergunta, o link direto, voltar, Copiar, sem JavaScript, e

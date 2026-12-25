@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""novo-guia.py — guia novo com o layout INTEIRO do modelo (Nei, 12/12/2026).
+"""novo-guia.py — guia novo com o layout INTEIRO do modelo (Nei, 12/12/2026). Formato 2.1 por padrão desde 25/12/2026.
 
 Por que existe: em 12/12 o Codex leu 26 linhas do padrão, copiou só o CSS do modelo e inventou o corpo de 5 guias.
 Aqui o CSS, o topo, o rodapé, o tema, o botão Copiar e o motor de animação vêm sempre do modelo
@@ -10,8 +10,13 @@ Aqui o CSS, o topo, o rodapé, o tema, o botão Copiar e o motor de animação v
   novo-guia.py <repo> --monta    corpo.<lang>.html -> guia/index.html (e guia/en/, guia/es/ se já houver corpo)
   novo-guia.py <repo> --idiomas  traduz o corpo PT para EN e ES pelo inema-traduz (só o trecho que mudou) e monta os 3
   novo-guia.py <repo> --guarda   corrigiu corpo.en/es à mão: guarda a correção e monta (senão o próximo --idiomas a perde)
+  novo-guia.py <repo> --partes N quantas partes o assunto tem (1 ou mais; padrão 3). Dá para acrescentar ou tirar depois
+  novo-guia.py <repo> --v2.0     cria no formato anterior (só quando o Nei pedir)
   --forcar                       refaz o corpo, ou sobrescreve um guia que foi mexido à mão depois da montagem
 
+Formato 2.1 (references/padrao-guia-v2.1.md): o "formato" do <!--meta--> liga o estilo e o motor de assets/guia21. Corpo antigo, sem
+esse campo, continua 2.0. Desenho para mexer sem programar: <div class="ops" data-grupo> com botões data-ver="x" e um
+<div data-caso="x"> por resultado (dois grupos: data-caso="x+y").
 Atalhos no corpo: @@KIT@@ @@REPO@@ @@README@@ @@PLAYBOOK@@ @@OK@@ (ícone ✓) @@SUB@@ (''|en/|es/) @@SOPT@@ (aviso "em português").
 Estilo só das suas animações: <style> no fim do corpo. Cada animação: <div class="scan" data-cena="N"> com N batidas;
 o elemento com data-at="k" ganha .on a partir da batida k (.cur só na k). data-ms muda a duração da batida (700 ms).
@@ -111,6 +116,84 @@ KIT = '''<!-- Projeto só de leitura, sem kit: apague esta seção e deixe só o
 </div>
 </div></section>
 '''
+ENG21 = Path(__file__).resolve().parent / "guia21"
+UI21 = {"pt": dict(proximo="Próximo: ", voltar="Voltar: ", pegar="Pegar o kit", ainda="Ainda não. "),
+        "en": dict(proximo="Next: ", voltar="Back: ", pegar="Get the kit", ainda="Not quite. "),
+        "es": dict(proximo="Siguiente: ", voltar="Volver: ", pegar="Conseguir el kit", ainda="Todavía no. ")}
+PULAR = {"pt": "Pular para o conteúdo", "en": "Skip to content", "es": "Saltar al contenido"}
+
+
+def parte21(i):
+    return f'''<article class="parte" id="parte-{i}" aria-labelledby="p{i}h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p{i}h">{{{{TROCAR: a pergunta desta parte}}}}</h3>
+<p class="resposta">{{{{TROCAR: a resposta em 2 ou 3 frases, com <b>o ponto principal</b>}}}}</p>
+</div><figure><img alt="{{{{TROCAR: o que a imagem mostra}}}}" height="505" loading="lazy" src="assets/parte-{i}.jpg" width="900"></figure></div>
+<!-- Não ajuda a entender? Tire o desenho e deixe: SEM-DESENHO: motivo -->
+<div class="lab">
+<h4>{{{{TROCAR: Mude X e veja o que acontece com Y}}}}</h4>
+<div class="ops" data-grupo role="group" aria-label="{{{{TROCAR: o que se escolhe}}}}"><button type="button" data-ver="a">{{{{TROCAR: opção 1}}}}</button><button type="button" data-ver="b">{{{{TROCAR: opção 2}}}}</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="a"><h5>{{{{TROCAR: o que acontece na opção 1}}}}</h5><p>{{{{TROCAR: por quê}}}}</p></div>
+<div class="cx" data-caso="b"><h5>{{{{TROCAR: o que acontece na opção 2}}}}</h5><p>{{{{TROCAR: por quê}}}}</p></div>
+</div>
+</div>
+<!-- Parte só para entender, sem nada a fazer? Tire o Como fazer e deixe: SEM-FAZER: motivo -->
+<div class="faca-cab"><p class="kicker">Como fazer</p>
+<h4 class="faca-t">{{{{TROCAR: o resultado que a pessoa consegue aqui}}}}</h4></div>
+<ol class="faz">
+<li><div><h5>Você pede à IA</h5><p>{{{{TROCAR: “o pedido pronto”}}}}</p></div><div><h5>Aparece</h5><p>{{{{TROCAR: a mensagem ou o arquivo real}}}}</p></div><div><h5>Se der errado</h5><p>{{{{TROCAR: o sinal e o que fazer}}}}</p></div></li>
+</ol>
+<!-- Não há o que conferir? Tire a pergunta e deixe: SEM-PERGUNTA: motivo -->
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>{{{{TROCAR: uma situação com uma pessoa e uma dúvida}}}}</p>
+<div class="ops"><button type="button" data-q="ok|{{{{TROCAR: Certo. Por quê}}}}">{{{{TROCAR: a resposta certa}}}}</button><button type="button" data-q="{{{{TROCAR: por que não é esta}}}}">{{{{TROCAR: uma errada}}}}</button><button type="button" data-q="{{{{TROCAR: por que não é esta}}}}">{{{{TROCAR: outra errada}}}}</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<!-- Nada além do que está à vista? Tire o Mais fundo e deixe: SEM-FUNDO: motivo -->
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>{{{{TROCAR: a pergunta de quem quer saber mais}}}}</summary><p>{{{{TROCAR: a resposta}}}}</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> {{{{TROCAR: a comparação}}}}</p>
+<p class="guarde"><span>Guarde isto</span> {{{{TROCAR: uma frase}}}}</p>
+</article>'''
+
+
+def para_21(txt, n):
+    """Troca as peças do corpo 2.0 que mudam no 2.1. n = quantas partes o assunto tem."""
+    def troca(sid, novo):
+        nonlocal txt
+        txt, k = re.subn(rf'<section id="{sid}".*?</section>', lambda _: novo, txt, flags=re.S)
+        if k != 1:
+            sai(f"o modelo mudou: não achei a seção #{sid}")
+    portas = "\n".join(f'<a class="mp" href="#parte-{i}"><img alt="{{{{TROCAR: o que a imagem mostra}}}}" height="507" loading="lazy" src="assets/quem-{i}.jpg" width="760"><span class="mp-n">{i} · {{{{TROCAR: nome da parte}}}}</span><b>{{{{TROCAR: “a frase que a pessoa diria”}}}}</b><span class="mp-d">{{{{TROCAR: a situação dela em uma linha}}}}</span></a>' for i in range(1, n + 1))
+    if n > 1:   # com uma parte só, ficam os cartões "É para você se…" do 2.0
+        troca("quem", f'''<section id="quem"><div class="wrap">
+<p class="kicker">Por onde começar</p>
+<h2>{{{{TROCAR: Escolha a frase que é a sua cara}}}}</h2>
+<p class="sub">{{{{TROCAR: quantas partes são e se dá para começar por qualquer uma}}}}</p>
+<div class="mapa">
+{portas}
+</div>
+</div></section>''')
+    trilha = "".join(f'<a href="#parte-{i}">{i}. {{{{TROCAR: nome da parte}}}}</a>' for i in range(1, n + 1))
+    linhas = "\n".join(f'<tr><th>{i} · {{{{TROCAR: nome da parte}}}}</th><td data-c="{{{{TROCAR: critério 1}}}}">{{{{TROCAR: valor}}}}</td><td data-c="{{{{TROCAR: critério 2}}}}">{{{{TROCAR: valor}}}}</td></tr>' for i in range(1, n + 1))
+    troca("jeitos", f'''<section id="jeitos"><div class="wrap">
+<p class="kicker">{{{{TROCAR: o nome que o assunto pede: Os {n} níveis, As {n} perguntas, Os {n} jeitos…}}}}</p>
+<h2>{{{{TROCAR: a pergunta que junta as partes}}}}</h2>
+<p class="sub">{{{{TROCAR: a ideia em uma comparação do dia a dia}}}}</p>
+''' + (f'<nav class="trilha" aria-label="{{{{TROCAR: Os {n} níveis}}}}">{trilha}</nav>\n' if n > 1 else "") + "\n\n".join(parte21(i) for i in range(1, n + 1)) + (f'''
+<div class="lado"><h3>{{{{TROCAR: As {n} partes lado a lado}}}}</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>{{{{TROCAR: Parte}}}}</th><th>{{{{TROCAR: critério 1}}}}</th><th>{{{{TROCAR: critério 2}}}}</th></tr></thead><tbody>
+{linhas}
+</tbody></table></div></div>''' if n > 1 else "") + "\n</div></section>")
+    a, b = txt.index('<section id="passos"'), txt.index("</section>", txt.index('<section id="passos"'))
+    s = re.sub(r'(<p class="kicker">)[^<]*(</p>)', r"\1Como fazer\2", txt[a:b], count=1)
+    s = re.sub(r"</article>", '<a class="ir" href="#parte-1">{{TROCAR: Fazer agora, na parte 1 (aponte para a parte deste passo)}}</a></article>', s)
+    txt = txt[:a] + s + txt[b:]
+    a, b = txt.index('<section id="comecar"'), txt.index("</section>", txt.index('<section id="comecar"'))
+    return txt[:a] + re.sub(r'(<p class="kicker">)[^<]*(</p>)', r"\1Pegue o kit\2", txt[a:b], count=1) + txt[b:]
+
+
 META = re.compile(r"\s*<!--meta\s*(\{.*?\})\s*-->\s*", re.S)
 
 
@@ -135,7 +218,8 @@ MANTEM = ("Você", "A IA", "O programa", "Por quê", "Como no dia a dia:", "É p
           "Copiar o pedido e começar", "Pausar")
 
 
-def esqueleto(repo):
+def esqueleto(repo, partes=3):
+    """partes = 0: corpo do formato 2.0."""
     from bs4 import BeautifulSoup, Comment
     m, _, _ = do_modelo()
     s = BeautifulSoup(m[m.index("<body"):], "html.parser")
@@ -216,6 +300,10 @@ def esqueleto(repo):
             "menu": [["#jeitos", "{{TROCAR: 3 jeitos}}"], ["#importantes", "Questões"], ["#comecar", "Na prática"], ["#prova", "Medido"]],
             "title": "{{TROCAR: Nome — a promessa}}", "desc": "{{TROCAR: dor ou desejo + o que a pessoa leva, até 200 letras}}",
             "ogt": "{{TROCAR: título do link compartilhado}}", "ogd": "{{TROCAR: frase curta}} Grátis no inema.club."}
+    if partes:
+        txt = para_21(txt, partes)
+        meta["menu"] = [["#quem", "Por onde começar"], ["#passos", "Como fazer"], ["#jeitos", "{{TROCAR: 3 níveis}}"], ["#custos", "Quanto custa"], ["#comecar", "Pegue o kit"]]
+        meta["formato"] = "2.1"
     return "<!--meta " + json.dumps(meta, ensure_ascii=False, indent=1) + " -->\n" + txt + "\n<style>\n/* só as cenas deste guia */\n</style>\n"
 
 
@@ -238,6 +326,10 @@ def monta(repo, raiz, out, lang, forcar):
     meta, corpo, css_cenas = le_corpo(out / f"corpo.{lang}.html")
     corpo = re.sub(r"<!-- Projeto sem IA e sem API:.*?-->\n?", "", corpo, flags=re.S)   # instrução do esqueleto, não vai para a página
     corpo = re.sub(r"<!-- Projeto só de leitura, sem kit:.*?-->\n?", "", corpo, flags=re.S)
+    v21 = str(meta.get("formato", "")) == "2.1"
+    if v21:
+        corpo = re.sub(r"<!-- (?:Não ajuda a entender\?|Parte só para entender|Não há o que conferir\?|Nada além do que está).*?-->\n?", "", corpo, flags=re.S)
+        css_cenas = "\n" + (ENG21 / "estilo.css").read_text(encoding="utf-8") + css_cenas
     _, css, js = do_modelo()
     js = js.replace("confere-link-theme", repo + "-theme")
     pt, f = lang == "pt", FIXO[lang]
@@ -261,7 +353,7 @@ def monta(repo, raiz, out, lang, forcar):
   <span class="lang" aria-label="{f[1]}">{seletor}</span>
 </div></div>
 
-''' + re.sub(r"(</header>)", r"\1\n\n<main>", corpo, count=1) + f'''
+''' + re.sub(r"(</header>)", r'\1\n\n<main id="conteudo">' if v21 else r"\1\n\n<main>", corpo, count=1) + f'''
 
 </main>
 
@@ -291,7 +383,7 @@ def monta(repo, raiz, out, lang, forcar):
     pag = f'''<!DOCTYPE html>
 <html lang="{"pt-BR" if pt else lang}">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">{chr(10) + '<meta name="guia-formato" content="2.1">' if v21 else ""}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{meta["title"]}</title>
 <meta name="description" content="{e(meta["desc"])}">
@@ -307,11 +399,11 @@ def monta(repo, raiz, out, lang, forcar):
 <style>{css}{CSS_EXTRA}{css_cenas}</style>
 </head>
 <body>
-{b}
+{f'<a class="pular" href="#conteudo">{PULAR[lang]}</a>' + chr(10) if v21 else ""}{b}
 <script>
-var T={json.dumps(UI[lang], ensure_ascii=False)};
+var T={json.dumps(UI[lang] | UI21[lang] if v21 else UI[lang], ensure_ascii=False)};
 {js}
-{JS_CENAS}</script>
+{JS_CENAS}{(ENG21 / "motor.js").read_text(encoding="utf-8") if v21 else ""}</script>
 </body>
 </html>
 '''
@@ -348,7 +440,8 @@ LING = {"en": ("inglês (EUA)", "ponto (67.3%), dólar como US$44", "'você'='yo
 def traduz(txt, lang, json_=False):
     l = LING[lang]
     ped = PEDIDO.format(lingua=l[0], dec=l[1], glos=l[2], data=l[3], texto=txt,
-                        extra=", e os valores do JSON (as chaves e os #links não)" if json_ else "")
+                        extra=", e os valores do JSON (as chaves e os #links não)" if json_ else
+                        ". Traduza também o valor de data-q (mantendo o começo ok|) e de data-c; os outros data-* não" if "data-q=" in txt or "data-c=" in txt else "")
     for _ in range(3):
         r = subprocess.run([str(TRADUZ)], input=ped, capture_output=True, text=True, timeout=900)
         s = re.sub(r"^```\w*\n|\n```$", "", r.stdout.strip())
@@ -365,7 +458,7 @@ def traduz(txt, lang, json_=False):
 
 
 def partes_de(corpo):
-    return [x for x in re.split(r"(?=<section|<!-- VIDEO)", corpo) if x.strip()]
+    return [x for x in re.split(r"(?=<section|<!-- VIDEO|<article class=\"parte\b|<div class=\"lado\">)", corpo) if x.strip()]
 
 
 def guarda(out):
@@ -431,7 +524,10 @@ def main(a):
     alvo = out / "corpo.pt.html"
     if alvo.exists() and not forcar:
         sai(f"{alvo} já existe (use --monta, ou --forcar para recomeçar)")
-    t = esqueleto(repo)
+    n = int(a[a.index("--partes") + 1]) if "--partes" in a else 3
+    if n < 1:
+        sai("--partes precisa ser 1 ou mais")
+    t = esqueleto(repo, 0 if "--v2.0" in a else n)
     alvo.write_text(t, encoding="utf-8")
     print(f"{alvo}: {t.count('{{TROCAR')} textos para trocar. Preencha e rode: novo-guia.py {repo} --monta")
 
