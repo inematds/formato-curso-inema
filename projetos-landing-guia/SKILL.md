@@ -383,6 +383,10 @@ isso a capa continua sem texto. **A capa do catalogo NAO muda** (segue `capa-ine
 
 Rode **depois** da capa e **antes** de escrever o `guia/index.html`:
 
+**Antes, a orientação (Nei, 26/12/2026):** título, destaque, subtítulo, linha, tiles e cena NÃO são escritos pela sessão.
+Rodar `assets/orientar-banner.sh <pasta-do-repo>/guia/index.html > orientacao.json` (modelo e esforço em `INEMA_BANNER_MODELO` /
+`INEMA_BANNER_EFFORT` do `modelos.env`), conferir os fatos e passar os valores abaixo. EN/ES: traduzir pelo `inema-traduz`.
+
 ```bash
 bash ~/.claude/skills/projetos-landing-guia/assets/gerar-banner.sh \
   --repo <pasta-do-repo> \

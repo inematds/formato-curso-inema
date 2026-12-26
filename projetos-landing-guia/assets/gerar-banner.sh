@@ -110,8 +110,13 @@ echo "[banner] gerando via codex exec em $REPO ..."
 LOG="$REPO/guia/assets/$SAIDA.codex.log"
 REFDIR="$(dirname "$(realpath "$0")")/referencias"; IMGS=()
 [ "$ESTILO" != opus ] && for r in "$REFDIR"/ref-live.jpg "$REFDIR"/ref-musicavideo.jpg; do [ -f "$r" ] && IMGS+=(-i "$r"); done
+# modelo e esforço de quem desenha vêm do arquivo central (Nei, 26/12/2026: Sol low); sem eles, vale o config.toml
+CENTRAL="${INEMA_MODELOS:-$HOME/.config/inema/modelos.env}"
+val(){ grep -E "^$1=" "$CENTRAL" 2>/dev/null | tail -1 | cut -d= -f2-; }
+CXM=(); m="$(val INEMA_CODEX_IMAGEM)"; e="$(val INEMA_CODEX_IMAGEM_EFFORT)"
+[ -n "$m" ] && CXM+=(-m "$m"); [ -n "$e" ] && CXM+=(-c "model_reasoning_effort=$e")
 # o prompt vai pela entrada padrão: com -i <FILE>... um argumento posicional seria lido como mais uma imagem
-( cd "$REPO" && printf '%s' "$PROMPT" | timeout 600 codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox "${IMGS[@]}" >"$LOG" 2>&1 )
+( cd "$REPO" && printf '%s' "$PROMPT" | timeout 600 codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox "${CXM[@]}" "${IMGS[@]}" >"$LOG" 2>&1 )
 [ -s "$PNG" ] && rm -f "$LOG" || { echo "[banner] codex não gerou guia/assets/$SAIDA.png — veja $LOG"; }
 [ -s "$PNG" ] || { echo "[banner] codex não gerou guia/assets/$SAIDA.png — fallback pro hero.png"; exit 1; }
 ffmpeg -y -loglevel error -i "$PNG" -vf scale=1400:-1 -q:v 3 "$JPG" && rm -f "$PNG"
