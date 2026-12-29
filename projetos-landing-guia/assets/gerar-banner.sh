@@ -49,7 +49,12 @@ PNG="$REPO/guia/assets/$SAIDA.png"; JPG="$REPO/guia/assets/$SAIDA.jpg"
 HEAD_TXT="Use sua ferramenta de geração de imagem (image_gen) para criar UM banner promocional 16:9 no maior formato horizontal disponível e salve o PNG em guia/assets/$SAIDA.png dentro deste diretório. Não edite nenhum outro arquivo. Se houver robô na cena: humanoide estilo Tesla Optimus ou realista, nunca cartoon; a frente da cabeça tem um visor preto (área de visão escura), nunca a cabeça toda branca."
 TAIL_TXT="Todo o texto da imagem em $IDIOMA, exatamente como dado acima (os textos já vêm traduzidos), sem erros de grafia, sem texto extra inventado. Ao terminar, responda só com o caminho do arquivo e o tamanho em pixels."
 if [ "$ESTILO" = live ]; then
-  RESTO="$(printf '%s' "$TITLE" | sed "s/$(printf '%s' "$DESTAQUE" | sed 's/[][\\/.*^$]/\\&/g')//" | sed 's/  */ /g;s/^ //;s/ $//')"
+  # o destaque pode estar no meio do título: o que vem antes fica acima e o que vem depois fica abaixo (29/12/2026:
+  # "E A SUA TAREFA EM 2027?" saía "E A EM 2027? / SUA TAREFA")
+  ANTES="$TITLE"; DEPOIS=""
+  if [[ "$TITLE" == *"$DESTAQUE"* ]]; then ANTES="${TITLE%%"$DESTAQUE"*}"; DEPOIS="${TITLE#*"$DESTAQUE"}"; fi
+  ANTES="$(printf '%s' "$ANTES" | sed 's/^ *//;s/ *$//')"; DEPOIS="$(printf '%s' "$DEPOIS" | sed 's/^ *//;s/ *$//')"
+  if [[ "$DEPOIS" =~ ^[?!.,:]+$ ]]; then DESTAQUE="$DESTAQUE$DEPOIS"; DEPOIS=""; fi
   TILES_TXT=""; [ -n "$TILES" ] && TILES_TXT="- Abaixo do filete, uma linha discreta de rótulos pequenos em branco fino, separados por ' · ': $(printf '%s' "$TILES" | sed 's/,/ · /g'). Sem caixas, sem ícones."
   PROMPT="$HEAD_TXT
 
@@ -59,8 +64,9 @@ Tipografia: sans-serif geométrica limpa e moderna (tipo Montserrat / Gotham), N
 Layout: bloco de texto alinhado à esquerda ocupando cerca de 55% da largura; à direita, cena fotorrealista de publicidade com profundidade de campo: $SIDES, luz de estúdio limpa com contraluz (regra V18).
 
 Conteúdo:
-$( [ -n "$RESTO" ] && echo "- Acima do destaque, em branco (misturando extra-bold e thin): '$RESTO'." )
+$( [ -n "$ANTES" ] && echo "- Acima do destaque, em branco (misturando extra-bold e thin): '$ANTES'." )
 - Destaque enorme em dourado: '$DESTAQUE'.
+$( [ -n "$DEPOIS" ] && echo "- Logo abaixo do destaque, em branco, grande (continua a mesma frase): '$DEPOIS'. Lido de cima para baixo, o título tem de formar exatamente: '$TITLE'." )
 - Abaixo, em branco extra-bold menor: '$SUB'.
 $( [ -n "$LINE" ] && echo "- Uma linha em branco thin: '$LINE'." )
 - Um filete dourado fino horizontal sob o bloco de texto.
