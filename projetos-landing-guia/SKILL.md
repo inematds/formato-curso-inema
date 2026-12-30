@@ -182,6 +182,7 @@ Todo guia sai em **portugues, ingles e espanhol**, e o README tambem. Nao espere
 - **Nao crie um repo so pro guia** (nada de `projeto-guia`, `projeto-landing`). **Nao crie 2 repos.** O guia mora dentro do repo do projeto, ao lado do codigo.
 - **Nome do repo remoto = nome da PASTA LOCAL do projeto**, a menos que o usuario diga explicitamente outro nome. Ex.: pasta `~/projetos/videosavatar` → repo `inematds/videosavatar` (NAO `videosavatar-guia`).
 - Se a pasta local ainda nao e um repo git, `git init` **nela mesma** e cria o remoto com o nome dela (`gh repo create inematds/<nome-da-pasta> --source=. ...`). Se ja e um repo, so adiciona `guia/index.html` e publica — nao clone/crie outro.
+- **Repo novo ja nasce com a vitrine pronta (Nei, 30/12/2026):** depois do push do guia e do README, rode `python3 ~/projetos/vitrine-github/vitrine.py repo <nome-do-repo>` (preenche etiquetas, link do site e descricao que faltarem; nunca troca o que existe). O `publica.sh` do `atualiza-portal` tambem chama; repetir nao faz mal.
 - GitHub Pages serve da **raiz** do repo (branch `main`, `/`); como o guia esta em `guia/`, a URL do card no portal e `https://inematds.github.io/<nome-da-pasta>/guia/`.
 - **Compatibilidade (migracao A):** guias antigos publicados na **raiz** (`https://inematds.github.io/<repo>/`) continuam validos — nao migre em massa. O padrao `guia/` vale para guias **novos** daqui pra frente.
 
